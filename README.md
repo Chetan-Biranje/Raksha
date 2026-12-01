@@ -1,1 +1,17 @@
 # Aelyrix
+
+Local AI runtime and training research. Experimental, not production-ready.
+
+## Status
+
+Foundation documentation only. Implementation, setup commands and test results have not been verified in this repository.
+
+## Next milestone
+
+Recover authorized source and checkpoints; verify tokenization, inference and training locally.
+
+## Project documentation
+
+- [Foundation and roadmap](docs/PROJECT_FOUNDATION.md)
+- [Security policy](SECURITY.md)
+- [Contribution guidelines](CONTRIBUTING.md)
