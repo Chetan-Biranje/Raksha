@@ -4,6 +4,7 @@ from pathlib import Path
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -11,7 +12,7 @@ from aelyrix.checkpoint import CheckpointError, load_checkpoint, save_checkpoint
 from aelyrix.eval import evaluate_corpus
 from aelyrix.model import ModelConfig, TinyScalarLM
 from aelyrix.server import AelyrixRuntime, create_server
-from aelyrix.tokenizer import BOS_ID, EOS_ID, ByteTokenizer
+from aelyrix.tokenizer import BOS_ID, BYTE_OFFSET, EOS_ID, ByteTokenizer
 
 
 class TestByteTokenizer(unittest.TestCase):
@@ -66,6 +67,12 @@ class TestEvaluation(unittest.TestCase):
 
 
 class TestInferenceServer(unittest.TestCase):
+    def test_completion_returns_text_for_arbitrary_generated_bytes(self):
+        runtime = AelyrixRuntime()
+        with patch.object(runtime.model, "generate", return_value=[BYTE_OFFSET + 0xC5]):
+            result = runtime.chat_completion({"messages": [{"role": "user", "content": "Status?"}]})
+        self.assertEqual(result["choices"][0]["message"]["content"], "\ufffd")
+
     def test_chat_validation_rejects_invalid_role_and_temperature(self):
         runtime = AelyrixRuntime()
         with self.assertRaisesRegex(ValueError, "valid 'role'"):

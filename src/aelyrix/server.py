@@ -81,7 +81,7 @@ class AelyrixRuntime:
 
         prompt_ids = [BOS_ID, *self.tokenizer.encode(combined)]
         out_ids = self.model.generate(prompt_ids, max_new_tokens=max_tokens, temperature=float(temperature))
-        reply_text = self.tokenizer.decode(out_ids, skip_special_tokens=True)
+        reply_text = self.tokenizer.decode(out_ids, errors="replace")
         model_name = payload.get("model") if isinstance(payload.get("model"), str) else "aelyrix-tiny-scalar"
         return {
             "id": "aelyrix-local-0",

@@ -36,7 +36,7 @@ class ByteTokenizer:
             ids.append(EOS_ID)
         return ids
 
-    def decode(self, token_ids: list[int], *, skip_special_tokens: bool = True) -> str:
+    def decode(self, token_ids: list[int], *, skip_special_tokens: bool = True, errors: str = "strict") -> str:
         buf = bytearray()
         parts: list[str] = []
         for tid in token_ids:
@@ -44,14 +44,14 @@ class ByteTokenizer:
                 raise ValueError(f"Invalid token id: {tid}")
             if tid < BYTE_OFFSET:
                 if buf:
-                    parts.append(buf.decode("utf-8", errors="replace"))
+                    parts.append(buf.decode("utf-8", errors=errors))
                     buf.clear()
                 if not skip_special_tokens:
                     parts.append(self.id_to_special[tid])
             else:
                 buf.append(tid - BYTE_OFFSET)
         if buf:
-            parts.append(buf.decode("utf-8", errors="strict"))
+            parts.append(buf.decode("utf-8", errors=errors))
         return "".join(parts)
 
     def measure(self, text: str) -> TokenizationStats:
