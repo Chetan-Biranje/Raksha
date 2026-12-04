@@ -66,6 +66,16 @@ class TestEvaluation(unittest.TestCase):
 
 
 class TestInferenceServer(unittest.TestCase):
+    def test_chat_validation_rejects_invalid_role_and_temperature(self):
+        runtime = AelyrixRuntime()
+        with self.assertRaisesRegex(ValueError, "valid 'role'"):
+            runtime.chat_completion({"messages": [{"role": ["user"], "content": "Status?"}]})
+        with self.assertRaisesRegex(ValueError, "temperature"):
+            runtime.chat_completion({
+                "messages": [{"role": "user", "content": "Status?"}],
+                "temperature": 10 ** 400,
+            })
+
     def test_health_auth_and_openai_compatible_chat_completions(self):
         rt = AelyrixRuntime(
             TinyScalarLM(ModelConfig(d_model=16, n_heads=2, n_layers=1, max_seq_len=64), seed=3),

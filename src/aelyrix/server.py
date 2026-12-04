@@ -63,7 +63,8 @@ class AelyrixRuntime:
                 raise ValueError("Each message must be a JSON object.")
             role = msg.get("role")
             content = msg.get("content")
-            if role not in {"system", "user", "assistant"} or not isinstance(content, str):
+            if (not isinstance(role, str) or role not in {"system", "user", "assistant"}
+                    or not isinstance(content, str)):
                 raise ValueError("Each message must include a valid 'role' and string 'content'.")
             parts.append(f"[{role}] {content}")
         combined = "\n".join(parts)
@@ -75,7 +76,7 @@ class AelyrixRuntime:
             raise ValueError(f"'max_tokens' must be an integer between 1 and {MAX_TOKENS_CAP}.")
 
         temperature = payload.get("temperature", 0.0)
-        if not isinstance(temperature, (int, float)) or isinstance(temperature, bool) or not 0.0 <= float(temperature) <= 2.0:
+        if not isinstance(temperature, (int, float)) or isinstance(temperature, bool) or not 0.0 <= temperature <= 2.0:
             raise ValueError("'temperature' must be between 0.0 and 2.0.")
 
         prompt_ids = [BOS_ID, *self.tokenizer.encode(combined)]
@@ -121,7 +122,7 @@ def make_handler(runtime: AelyrixRuntime):
             if not header.startswith(prefix):
                 return False
             supplied = header[len(prefix) :].strip()
-            return hmac.compare_digest(supplied, runtime.api_token)
+            return hmac.compare_digest(supplied.encode("utf-8"), runtime.api_token.encode("utf-8"))
 
         def do_GET(self) -> None:
             if self.path == "/health":

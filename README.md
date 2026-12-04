@@ -1,17 +1,37 @@
-# Aelyrix
+# Raksha AI / Aelyrix
 
-Local AI runtime and training research. Experimental, not production-ready.
+Raksha AI is an experimental local inference runtime. Aelyrix is the runtime name. The repository includes a deterministic, seeded Python reference model and a UTF-8 byte tokenizer. The production engine and a trained checkpoint remain pending.
 
-## Status
+## Run locally
 
-Foundation documentation only. Implementation, setup commands and test results have not been verified in this repository.
+Use Python 3.11 or later. The baseline has no third-party runtime dependencies.
 
-## Next milestone
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+aelyrix-server
+```
 
-Recover authorized source and checkpoints; verify tokenization, inference and training locally.
+The server listens at `127.0.0.1:18080`. Use an environment-provided `AELYRIX_API_TOKEN` for authenticated local runs and send it as an HTTP Bearer token. `AELYRIX_CHECKPOINT` can point to a trusted compatible JSON checkpoint. The SHA-256 check reports integrity of the supplied contents. Verify the file's provenance before using it.
 
-## Project documentation
+```sh
+curl --fail-with-body http://127.0.0.1:18080/health
+curl --fail-with-body http://127.0.0.1:18080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"messages":[{"role":"user","content":"Status?"}],"max_tokens":4}'
+```
 
-- [Foundation and roadmap](docs/PROJECT_FOUNDATION.md)
+For an authenticated run, supply `-H "Authorization: Bearer ${AELYRIX_API_TOKEN}"` with the completion request. The seeded model is designed for integration testing. Its generated text has no verified task quality.
+
+## Run the tests
+
+```sh
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+The suite exercises multilingual byte round trips, deterministic generation, checkpoint integrity, evaluation metrics, and authenticated HTTP inference.
+
+- [Recovery status](docs/RECOVERY_STATUS.md)
+- [Technical roadmap](docs/TECHNICAL_ROADMAP.md)
 - [Security policy](SECURITY.md)
-- [Contribution guidelines](CONTRIBUTING.md)
