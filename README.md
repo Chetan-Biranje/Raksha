@@ -35,3 +35,7 @@ The suite exercises multilingual byte round trips, deterministic generation, che
 - [Recovery status](docs/RECOVERY_STATUS.md)
 - [Technical roadmap](docs/TECHNICAL_ROADMAP.md)
 - [Security policy](SECURITY.md)
+
+## AI assistance
+
+AI tools may assist with work in this repository. Contributors should review and verify AI-assisted changes before submitting them.
