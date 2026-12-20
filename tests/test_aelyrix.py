@@ -56,6 +56,25 @@ class TestModelAndCheckpoint(unittest.TestCase):
 
 
 class TestEvaluation(unittest.TestCase):
+    def test_windowed_loss_matches_independent_next_token_scores(self):
+        import math
+
+        model = TinyScalarLM(ModelConfig(d_model=8, n_heads=2, n_layers=1, max_seq_len=4), seed=11)
+        for text in ("a", "abc", "abcd", "abcdefghi", "मराठी"):
+            with self.subTest(text=text):
+                ids = ByteTokenizer().encode(text, add_bos=True, add_eos=True)
+                losses = []
+                for i in range(1, len(ids)):
+                    row = model.forward(ids[max(0, i - 4):i])[-1]
+                    losses.append(math.log(sum(math.exp(x) for x in row)) - row[ids[i]])
+                self.assertAlmostEqual(model.cross_entropy_loss(ids), sum(losses) / len(losses), 12)
+
+    def test_invalid_final_target_is_rejected(self):
+        model = TinyScalarLM(ModelConfig(), seed=11)
+        for target in (-1, model.config.vocab_size):
+            with self.assertRaises(ValueError):
+                model.cross_entropy_loss([BOS_ID, target])
+
     def test_reproducible_eval_metrics(self):
         tok = ByteTokenizer()
         model = TinyScalarLM(ModelConfig(d_model=16, n_heads=2, n_layers=1, max_seq_len=64), seed=11)

@@ -144,13 +144,19 @@ class TinyScalarLM:
     def cross_entropy_loss(self, token_ids: list[int]) -> float:
         if len(token_ids) < 2:
             raise ValueError("At least 2 tokens are required to compute next-token loss.")
-        logits = self.forward(token_ids[:-1])
+        # Score the first causal window together. Beyond it, the positional
+        # embeddings restart at each window, so only its final row is new.
+        window = self.config.max_seq_len
+        first = min(window, len(token_ids) - 1)
+        logits = self.forward(token_ids[:first])
         total = 0.0
-        targets = token_ids[1:]
-        for step_logits, target in zip(logits, targets):
-            probs = _softmax(step_logits)
-            total += -math.log(max(probs[target], 1e-12))
-        return total / len(targets)
+        for i in range(1, len(token_ids)):
+            target = token_ids[i]
+            if not isinstance(target, int) or not 0 <= target < self.config.vocab_size:
+                raise ValueError(f"Token id out of range: {target}")
+            row = logits[i - 1] if i <= first else self.forward(token_ids[i - window:i])[-1]
+            total += -math.log(max(_softmax(row)[target], 1e-12))
+        return total / (len(token_ids) - 1)
 
     def generate(
         self,
