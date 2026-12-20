@@ -5,11 +5,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import hmac
 import json
 import os
+from threading import BoundedSemaphore
+from uuid import uuid4
 from typing import Any
 
 from aelyrix.checkpoint import CheckpointError, load_checkpoint
 from aelyrix.model import ModelConfig, TinyScalarLM
-from aelyrix.tokenizer import BOS_ID, ByteTokenizer
+from aelyrix.tokenizer import BOS_ID, EOS_ID, ByteTokenizer
 
 MAX_BODY_BYTES = 64 * 1024
 MAX_PROMPT_CHARS = 4000
@@ -18,6 +20,17 @@ MAX_TOKENS_CAP = 128
 
 def _json_bytes(payload: dict[str, Any]) -> bytes:
     return json.dumps(payload, ensure_ascii=False).encode("utf-8")
+
+
+class RequestError(ValueError):
+    """Invalid chat input. Never include request data in an HTTP error."""
+
+
+def _unique_object(items):
+    result = dict(items)
+    if len(result) != len(items):
+        raise ValueError("Duplicate JSON field")
+    return result
 
 
 class AelyrixRuntime:
@@ -34,10 +47,13 @@ class AelyrixRuntime:
         self.model = model if model is not None else TinyScalarLM(ModelConfig(), seed=42)
         self.checkpoint_digest = checkpoint_digest
         self.api_token = api_token
+        self._inference = BoundedSemaphore(1)
 
     @classmethod
-    def from_checkpoint(cls, path: str, *, api_token: str = "") -> "AelyrixRuntime":
-        model, digest = load_checkpoint(path)
+    def from_checkpoint(cls, path: str, *, approved_digest: str, api_token: str = "") -> "AelyrixRuntime":
+        if not approved_digest:
+            raise CheckpointError("Missing independent checkpoint approval.")
+        model, digest = load_checkpoint(path, approved_digest=approved_digest)
         return cls(model, checkpoint_digest=digest, api_token=api_token)
 
     def health(self) -> dict[str, Any]:
@@ -47,52 +63,66 @@ class AelyrixRuntime:
             "experimental": True,
             "production_ready": False,
             "checkpoint_loaded": self.checkpoint_digest is not None,
-            "checkpoint_sha256": self.checkpoint_digest,
-            "model": self.model.metadata(),
+            "tools_enabled": False,
         }
 
     def chat_completion(self, payload: dict[str, Any]) -> dict[str, Any]:
-        if not isinstance(payload, dict):
-            raise ValueError("Request body must be a JSON object.")
+        if not isinstance(payload, dict) or payload.keys() - {"model", "messages", "max_tokens", "temperature"}:
+            raise RequestError("Unsupported request fields.")
+        if payload.get("model", "aelyrix-tiny-scalar") not in ("aelyrix-tiny-scalar", "aelyrix-tiny"):
+            raise RequestError("Unsupported model.")
         messages = payload.get("messages")
-        if not isinstance(messages, list) or not messages:
-            raise ValueError("'messages' must be a non-empty list.")
-        parts: list[str] = []
-        for msg in messages:
-            if not isinstance(msg, dict):
-                raise ValueError("Each message must be a JSON object.")
-            role = msg.get("role")
-            content = msg.get("content")
-            if (not isinstance(role, str) or role not in {"system", "user", "assistant"}
-                    or not isinstance(content, str)):
-                raise ValueError("Each message must include a valid 'role' and string 'content'.")
-            parts.append(f"[{role}] {content}")
+        if not isinstance(messages, list) or not 1 <= len(messages) <= 32 or len(messages) % 2 == 0:
+            raise RequestError("Expected conversation ending with a user turn.")
+        parts = []
+        for index, msg in enumerate(messages):
+            if not isinstance(msg, dict) or set(msg) != {"role", "content"}:
+                raise RequestError("Expected role and content only.")
+            role = "assistant" if index % 2 else "user"
+            content = msg["content"]
+            if msg["role"] != role or not isinstance(content, str) or not content.strip():
+                raise RequestError("Each message must include a valid 'role' and nonempty text.")
+            if len(content) > MAX_PROMPT_CHARS:
+                raise RequestError("Message too long.")
+            # Quote untrusted content so embedded newlines cannot add role records.
+            parts.append(f"[{role}] {json.dumps(content, ensure_ascii=False)}")
         combined = "\n".join(parts)
         if len(combined) > MAX_PROMPT_CHARS:
-            raise ValueError(f"Combined prompt exceeds {MAX_PROMPT_CHARS} characters.")
+            raise RequestError("Prompt too long.")
 
         max_tokens = payload.get("max_tokens", 16)
         if not isinstance(max_tokens, int) or isinstance(max_tokens, bool) or not 1 <= max_tokens <= MAX_TOKENS_CAP:
-            raise ValueError(f"'max_tokens' must be an integer between 1 and {MAX_TOKENS_CAP}.")
+            raise RequestError(f"'max_tokens' must be an integer between 1 and {MAX_TOKENS_CAP}.")
 
         temperature = payload.get("temperature", 0.0)
         if not isinstance(temperature, (int, float)) or isinstance(temperature, bool) or not 0.0 <= temperature <= 2.0:
-            raise ValueError("'temperature' must be between 0.0 and 2.0.")
+            raise RequestError("'temperature' must be between 0.0 and 2.0.")
 
-        prompt_ids = [BOS_ID, *self.tokenizer.encode(combined)]
-        out_ids = self.model.generate(prompt_ids, max_new_tokens=max_tokens, temperature=float(temperature))
+        try:
+            prompt_ids = [BOS_ID, *self.tokenizer.encode(combined)]
+        except UnicodeError as exc:
+            raise RequestError("Invalid Unicode.") from exc
+        if len(prompt_ids) + max_tokens > self.model.config.max_seq_len:
+            raise RequestError("Prompt and completion exceed context budget.")
+        if not self._inference.acquire(blocking=False):
+            raise BlockingIOError("Inference busy")
+        try:
+            out_ids = self.model.generate(prompt_ids, max_new_tokens=max_tokens, temperature=float(temperature))
+        finally:
+            self._inference.release()
         reply_text = self.tokenizer.decode(out_ids, errors="replace")
-        model_name = payload.get("model") if isinstance(payload.get("model"), str) else "aelyrix-tiny-scalar"
         return {
-            "id": "aelyrix-local-0",
+            "id": f"aelyrix-{uuid4().hex}",
             "object": "chat.completion",
-            "model": model_name,
+            "model": "aelyrix-tiny-scalar",
             "experimental": True,
+            "require_human_approval": True,
+            "tools_enabled": False,
             "choices": [
                 {
                     "index": 0,
                     "message": {"role": "assistant", "content": reply_text},
-                    "finish_reason": "stop",
+                    "finish_reason": "stop" if out_ids[-1:] == [EOS_ID] else "length",
                 }
             ],
             "usage": {
@@ -105,6 +135,8 @@ class AelyrixRuntime:
 
 def make_handler(runtime: AelyrixRuntime):
     class AelyrixHandler(BaseHTTPRequestHandler):
+        timeout = 5
+
         def _send_json(self, code: int, body: dict[str, Any]) -> None:
             raw = _json_bytes(body)
             self.send_response(code)
@@ -115,8 +147,8 @@ def make_handler(runtime: AelyrixRuntime):
             self.wfile.write(raw)
 
         def _authorized(self) -> bool:
-            if not runtime.api_token:
-                return True
+            if not runtime.api_token or len(self.headers.get_all("Authorization", [])) != 1:
+                return False
             header = self.headers.get("Authorization", "")
             prefix = "Bearer "
             if not header.startswith(prefix):
@@ -137,6 +169,12 @@ def make_handler(runtime: AelyrixRuntime):
             if not self._authorized():
                 self._send_json(HTTPStatus.UNAUTHORIZED, {"error": "Unauthorized"})
                 return
+            if self.headers.get_content_type() != "application/json":
+                self._send_json(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"error": "JSON required"})
+                return
+            if "Transfer-Encoding" in self.headers or len(self.headers.get_all("Content-Length", [])) != 1:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid framing"})
+                return
             try:
                 length = int(self.headers.get("Content-Length", "0"))
             except ValueError:
@@ -147,11 +185,26 @@ def make_handler(runtime: AelyrixRuntime):
                                 {"error": f"Payload size must be between 1 and {MAX_BODY_BYTES} bytes."})
                 return
             try:
-                body = json.loads(self.rfile.read(length).decode("utf-8"))
+                raw = self.rfile.read(length)
+                if len(raw) != length:
+                    raise ValueError("Incomplete body")
+                body = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
+            except TimeoutError:
+                self._send_json(HTTPStatus.REQUEST_TIMEOUT, {"error": "Read timeout"})
+                return
+            except (ValueError, RecursionError):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid JSON"})
+                return
+            try:
                 result = runtime.chat_completion(body)
+            except RequestError:
+                self._send_json(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": "Invalid chat request or context limit"})
+            except BlockingIOError:
+                self._send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "Busy"})
+            except Exception:
+                self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "Inference failed"})
+            else:
                 self._send_json(HTTPStatus.OK, result)
-            except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
-                self._send_json(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": str(exc)})
 
         def log_message(self, format: str, *args: Any) -> None:
             return
@@ -161,6 +214,10 @@ def make_handler(runtime: AelyrixRuntime):
 
 def create_server(host: str = "127.0.0.1", port: int = 18080, runtime: AelyrixRuntime | None = None) -> ThreadingHTTPServer:
     rt = runtime if runtime is not None else AelyrixRuntime()
+    if host != "127.0.0.1":
+        raise ValueError("Only IPv4 loopback is supported.")
+    if not rt.api_token or not rt.api_token.isascii() or not rt.api_token.isprintable() or " " in rt.api_token:
+        raise ValueError("A nonempty printable ASCII bearer token without spaces is required.")
     return ThreadingHTTPServer((host, port), make_handler(rt))
 
 
@@ -172,11 +229,17 @@ def main() -> int:
     args = parser.parse_args()
     token = os.getenv("AELYRIX_API_TOKEN", "")
     try:
-        runtime = AelyrixRuntime.from_checkpoint(args.checkpoint, api_token=token) if args.checkpoint else AelyrixRuntime(api_token=token)
-    except CheckpointError as exc:
-        print(f"Refusing to start with invalid checkpoint: {exc}")
+        if args.checkpoint:
+            approved = os.getenv("AELYRIX_APPROVED_SHA256", "")
+            runtime = AelyrixRuntime.from_checkpoint(
+                args.checkpoint, approved_digest=approved, api_token=token
+            )
+        else:
+            runtime = AelyrixRuntime(api_token=token)
+        srv = create_server(args.host, args.port, runtime)
+    except (ValueError, OSError, OverflowError, RecursionError):
+        print("Startup refused. Check loopback, port, token and approved checkpoint.")
         return 1
-    srv = create_server(args.host, args.port, runtime)
     print(f"Aelyrix experimental server listening on http://{args.host}:{args.port}")
     try:
         srv.serve_forever()
