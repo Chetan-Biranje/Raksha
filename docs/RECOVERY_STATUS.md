@@ -24,5 +24,5 @@ Checked all authorized local and GitHub locations without fabrication:
 - `src/aelyrix/model.py`: Pure-Python deterministic `TinyScalarLM` reference decoder-only baseline (`experimental: true`, `production_ready: false`).
 - `src/aelyrix/checkpoint.py`: Versioned JSON + SHA-256 integrity-verified checkpoint save/load (`fail-closed` on tampering or version mismatch).
 - `src/aelyrix/eval.py`: Reproducible held-out corpus evaluation (mean cross-entropy loss, perplexity, corpus SHA-256).
-- `src/aelyrix/server.py`: Local-only (`127.0.0.1`) OpenAI-compatible `/v1/chat/completions` and `/health` HTTP server compatible with Universal OS `aelyrix_local` adapter, with optional Bearer auth (`AELYRIX_API_TOKEN`) and bounded payload validation.
+- `src/aelyrix/server.py`: Local-only (`127.0.0.1`) OpenAI-compatible `/v1/chat/completions` and `/health` HTTP server with unverified Universal OS adapter compatibility and required Bearer auth (`AELYRIX_API_TOKEN`) and bounded payload validation.
 - `.github/workflows/ci.yml` + `tests/test_aelyrix.py`: Automated verification suite (`4 passed`).

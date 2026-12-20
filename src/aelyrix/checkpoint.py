@@ -2,9 +2,11 @@
 from dataclasses import asdict
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 
 from aelyrix.model import ModelConfig, TinyScalarLM
+from aelyrix.tokenizer import VOCAB_SIZE
 
 CHECKPOINT_FORMAT_VERSION = 1
 
@@ -34,14 +36,34 @@ def save_checkpoint(model: TinyScalarLM, path: str | Path) -> str:
     return digest
 
 
-def load_checkpoint(path: str | Path) -> tuple[TinyScalarLM, str]:
+def _validate_weights(value, template):
+    if isinstance(template, dict):
+        if not isinstance(value, dict) or value.keys() != template.keys():
+            raise CheckpointError("Unexpected weight keys.")
+        for key, child in template.items():
+            _validate_weights(value[key], child)
+    elif isinstance(template, list):
+        if not isinstance(value, list) or len(value) != len(template):
+            raise CheckpointError("Unexpected weight dimensions.")
+        for item, child in zip(value, template):
+            _validate_weights(item, child)
+    elif type(value) not in (int, float) or abs(value) > 1e6 or not math.isfinite(value):
+        raise CheckpointError("Invalid scalar weight.")
+
+
+def load_checkpoint(path: str | Path, *, approved_digest: str | None = None) -> tuple[TinyScalarLM, str]:
     target = Path(path)
     if not target.is_file():
         raise CheckpointError("Checkpoint file not found.")
     try:
-        envelope = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise CheckpointError(f"Unreadable checkpoint file: {exc}") from exc
+        limit = 8 * 1024 * 1024
+        with target.open("rb") as stream:
+            raw = stream.read(limit + 1)
+        if len(raw) > limit:
+            raise CheckpointError("Checkpoint too large.")
+        envelope = json.loads(raw.decode("utf-8"))
+    except (OSError, ValueError, RecursionError) as exc:
+        raise CheckpointError("Unreadable checkpoint.") from exc
 
     if not isinstance(envelope, dict):
         raise CheckpointError("Checkpoint root must be a JSON object.")
@@ -56,14 +78,25 @@ def load_checkpoint(path: str | Path) -> tuple[TinyScalarLM, str]:
     if not isinstance(cfg_raw, dict) or not isinstance(weights, dict) or not isinstance(recorded_digest, str):
         raise CheckpointError("Malformed checkpoint payload.")
 
-    actual_digest = _canonical_weights_digest(cfg_raw, weights)
+    try:
+        actual_digest = _canonical_weights_digest(cfg_raw, weights)
+    except (ValueError, RecursionError) as exc:
+        raise CheckpointError("Invalid checkpoint structure.") from exc
+    if approved_digest is not None and actual_digest != approved_digest:
+        raise CheckpointError("Checkpoint not approved.")
     if actual_digest != recorded_digest:
         raise CheckpointError("Checkpoint integrity verification failed (SHA-256 mismatch).")
 
     try:
         config = ModelConfig(**cfg_raw)
+        if any(type(v) is not int for v in asdict(config).values()):
+            raise CheckpointError("Integer dimensions required.")
         config.validate()
+        if (config.vocab_size != VOCAB_SIZE or config.max_seq_len > 512 or config.d_model > 64
+                or config.n_layers > 4 or not 1 <= config.ff_mult <= 4):
+            raise CheckpointError("Outside the reference runtime budget.")
     except (TypeError, ValueError) as exc:
         raise CheckpointError(f"Invalid checkpoint model config: {exc}") from exc
 
+    _validate_weights(weights, TinyScalarLM(config).weights)
     return TinyScalarLM(config, weights=weights), actual_digest
