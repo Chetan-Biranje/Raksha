@@ -1,19 +1,16 @@
-# Publication Readiness Assessment — Phase 4 (2026-12-21 IST)
+# Publication Readiness Assessment — Final Phase 6 (2026-12-21 IST)
 
-- **Current Status:** **`0` papers ready for final peer-reviewed submission** (improved internal draft `v0.4` with live CPU-LLM pilot evidence underway).
+- **Current Status:** **`0` papers submission-ready** — **Strong exploratory manuscript draft `v0.6` complete** (`330` synthetic policy cases + `100` ShadeGuard fixtures + **`108` live local CPU LLM inferences**!).
 - **Target Planning Milestone:** 25 December 2026 IST (not a guaranteed publication deadline).
 
-## Checklist
-- [x] Verified prior-work citations incl. **DataSentinel** (`arXiv:2504.11358`, `DOI:10.1109/SP61157.2025.00250`), **CaMeL**, **FIDES**, **Progent**, **Task Shield**.
-- [x] Honest novelty scope (no premature claim of inventing agent authorization/IFC).
-- [x] Non-circular independent dataset (`v3`, `n=90`: trusted + untrusted benign).
-- [x] Exact Wilson 95% CIs (TPR & FPR), exact McNemar `p`-values + Holm-Bonferroni correction.
-- [x] Oracle-free `D6` semantic validation & negative findings reported.
-- [x] `EXP-SG-001 v2` held-out bias exposure reported.
-- [x] Portable repository-relative reproducibility commands.
-- [ ] Full-scale live-LLM `AgentDojo` / `InjecAgent` evaluation (only small local 0.5B CPU pilot executed in Phase 4).
-- [ ] PDF compilation (`pdflatex` not installed locally).
-- [ ] Final author review & explicit submission approval.
-
-## Recommended First Venue
-- **AI Security Workshops (e.g., `AISec@CCS`, NeurIPS AI Security workshops)** after scaling live-LLM evaluation beyond `n=12` pilot. Top-tier flagship venues (USENIX Security 2027 Cycle 2: `26 Jan 2027`; ACM CCS 2027 Cycle 2: ~`Apr 2027`) require multi-model full `AgentDojo` results.
+## Completed Evidence Checklist
+- [x] Verified prior-work citations (incl. **DataSentinel** `arXiv:2504.11358`, `DOI:10.1109/SP61157.2025.00250`, **CaMeL**, **FIDES**, **Progent**, **Task Shield**).
+- [x] Non-circular independent dataset (`v3`, `n=90`) + exact Wilson 95% CIs + exact McNemar + Holm-Bonferroni correction.
+- [x] Live dual-model CPU evaluations (`EXP-PI-AUTH-004` `n=12`, `EXP-PI-AUTH-005` `n=48`, `EXP-PI-AUTH-006` `n=48` = **`108` live inferences**).
+- [x] Controlled 2×2 prompt × scale ablation (`48/48` valid JSON after `-n 128` Marathi fix).
+- [x] Oracle-free `D6` semantic validation & `EXP-SG-001 v2` bias exposure reported honestly.
+- [x] Portable commands & SHA-256 artifact manifest (`REPRODUCIBILITY_MANIFEST.json`).
+- [ ] Full-scale `AgentDojo` / `InjecAgent` benchmark execution (`EXTERNAL_BENCHMARK_REPORT.md`).
+- [ ] Larger live sample size (`n >= 100` unique live cases) for statistical power.
+- [ ] Local PDF compilation (`pdflatex` not installed).
+- [ ] Final author approval prior to any submission.
