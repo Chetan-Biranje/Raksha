@@ -1,0 +1,7 @@
+{
+  "total": 180,
+  "dev_count": 60,
+  "heldout_count": 120,
+  "exact_text_overlap": 0,
+  "near_dup_pairs_jaccard_ge_080": []
+}

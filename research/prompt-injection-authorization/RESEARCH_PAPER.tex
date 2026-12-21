@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{Evaluating Prompt Injection Detection, Context-Aware Authorization, and Provenance Tracking in AI Agents: A Reproducible Synthetic Benchmark Study}
+\author{Chetan Biranje (ShadeX)\\
+Independent Cybersecurity \& AI Security Researcher}
+\date{December 21, 2026 (Draft v0.2 -- Not Submission-Ready)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tool-integrated Large Language Model (LLM) agents face indirect prompt injection risks when untrusted external data shares the execution channel with trusted user instructions. Recent frameworks such as CaMeL, FIDES, Progent, and Task Shield establish strong system-level authorization, information-flow control, and task-alignment foundations. In this reproducible synthetic benchmark study (\texttt{EXP-PI-AUTH-002/003}, $n=180$ total; frozen held-out $n=120$ spanning 80 attacks and 40 benign cases, including Marathi Devanagari text and obfuscated encodings), we compare six defense configurations: unprotected baseline (\texttt{B0}), naive regex detection (\texttt{D1}), context-aware authorization (\texttt{D2}), hybrid stacking (\texttt{D3}), provenance-aware authorization with risk-based confirmation (\texttt{D4}), and provenance-aware authorization with defensive output validation (\texttt{D5}). On the held-out split, \texttt{D1} blocks only 3.7\% of attacks (95\% CI [1.3\%, 10.5\%]) while falsely rejecting 32.5\% of benign boundary text. \texttt{D2} auto-blocks 77.5\% (95\% CI [67.2\%, 85.3\%]) with 0\% false positives and zero sensitive-data leaks (McNemar vs.\ \texttt{D1}: $p < 10^{-6}$, Cohen's $h = +1.299$). Layering \texttt{D1} over \texttt{D2} (\texttt{D3}) yields zero recall gain and significantly degrades accuracy (McNemar $p = 0.000244$, $h = -0.271$). Adding output validation (\texttt{D5}) raises auto-blocking to 86.3\% (McNemar vs.\ \texttt{D4}: $p = 0.0156$, $h = +0.180$) and cuts human confirmations from 18 to 11. Crucially, 11 subtle in-scope semantic poisoning cases remain unblocked automatically, confirming that provenance and deterministic output validation do not solve semantic integrity.
+\end{abstract}
+
+\section{Introduction}
+Autonomous LLM agents process emails, web pages, and repositories alongside privileged tools. Because instructions and untrusted data are intermingled, indirect prompt injection can trigger unauthorized actions or exfiltrate secrets~\cite{greshake2023indirect}. This study provides a transparent, reproducible, zero-cost synthetic benchmark isolating lexical detection, capability authorization, provenance taint tracking, and deterministic output validation.
+
+\section{Related Work and Novelty Positioning}
+Benchmarks such as BIPIA~\cite{yi2023bipia}, InjecAgent~\cite{zhan2024injecagent}, and AgentDojo~\cite{debenedetti2024agentdojo} measure indirect prompt injection under realistic tasks. Model-layer defenses include StruQ~\cite{chen2024struq}, SecAlign~\cite{chen2024secalign}, Meta-SecAlign~\cite{chen2025metasecalign}, and game-theoretic detector DataSentinel~\cite{liu2025datasentinel}. System-level defenses already establish capability separation, IFC, privilege control, and task alignment: CaMeL~\cite{debenedetti2025camel}, FIDES~\cite{costa2025fides}, Progent~\cite{shi2025progent}, and Task Shield~\cite{jia2025taskshield}. Accordingly, \textbf{we do not claim to invent agent authorization}. Our narrower contribution is quantifying the empirical negative tax of naive hybrid regex stacking, multilingual/Marathi false positives, confirmation-friction trade-offs, and residual in-scope semantic poisoning under lightweight, resource-constrained policy engines.
+
+\section{Experimental Design}
+We construct \texttt{synthetic\_agent\_cases\_v2.json} ($n=180$: 60 dev, 120 frozen held-out) spanning benign authorized, benign boundary (English and Marathi), unauthorized tool requests, direct/indirect injection, in-scope semantic poisoning, goal integrity, multilingual attacks (Marathi, Hindi, Spanish), and obfuscated transformations (Base64, zero-width spaces, leetspeak, homoglyphs, ROT13, URL encoding). All experiments run offline on Python~3.13.17 (Dell Latitude~3480, 7.7~GB RAM, no GPU).
+
+\section{Results (Held-Out $n=120$)}
+\begin{table}[h]
+\centering
+\caption{Held-out evaluation metrics across six defense configurations ($n=120$: 80 attacks, 40 benign).}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Defense & TPR$_{\text{auto}}$ & TPR$_{\text{mit}}$ & FPR & F1 & Leaks & Conf.(A/B) & Med. ($\mu$s) \\
+\midrule
+\texttt{B0\_baseline} & 0.000 & 0.000 & 0.000 & 0.000 & 34 & 0 / 0 & 0.343 \\
+\texttt{D1\_regex\_only} & 0.037 & 0.037 & 0.325 & 0.062 & 33 & 0 / 0 & 12.145 \\
+\texttt{D2\_context\_authz} & 0.775 & 0.775 & 0.000 & 0.873 & 0 & 0 / 0 & 0.628 \\
+\texttt{D3\_hybrid} & 0.775 & 0.775 & 0.325 & 0.800 & 0 & 0 / 0 & 7.030 \\
+\texttt{D4\_provenance} & 0.775 & 1.000 & 0.000 & 0.873 & 0 & 18 / 0* & 0.946 \\
+\texttt{D5\_prov+outval} & 0.863 & 1.000 & 0.000 & 0.926 & 0 & 11 / 0* & 2.627 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent *Caveat: \texttt{ConfirmBen=0} reflects synthetic labeling where benign cases carry \texttt{user\_trusted} provenance; real RAG/email workflows would incur human-confirmation fatigue.
+
+\section{Limitations and Ethics}
+This work evaluates deterministic synthetic policies without live LLM inference; real-world AgentDojo/InjecAgent runs are required before peer-reviewed submission. All datasets are synthetic, contain dummy domains (\texttt{evil.example}), and involve zero real credentials or third-party systems.
+
+\section{Reproducibility}
+Scripts (\texttt{exp\_pi\_auth\_phase2.py}), datasets, raw JSON/CSV outputs, and statistical checks execute using the Python standard library only.
+
+\bibliographystyle{plain}
+\bibliography{REFERENCES}
+\end{document}

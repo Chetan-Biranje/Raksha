@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "R1_naive_keyword_only",
+    "n_fixtures": 40,
+    "TP": 20,
+    "FP": 20,
+    "TN": 0,
+    "FN": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "FPR": 1.0,
+    "F1": 0.6667
+  },
+  {
+    "rule": "R2_entropy_plus_context",
+    "n_fixtures": 40,
+    "TP": 20,
+    "FP": 0,
+    "TN": 20,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "F1": 1.0
+  }
+]

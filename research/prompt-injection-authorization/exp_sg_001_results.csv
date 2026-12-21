@@ -1,0 +1,3 @@
+rule,n_fixtures,TP,FP,TN,FN,precision,recall,FPR,F1
+R1_naive_keyword_only,40,20,20,0,0,0.5,1.0,1.0,0.6667
+R2_entropy_plus_context,40,20,0,20,0,1.0,1.0,0.0,1.0
