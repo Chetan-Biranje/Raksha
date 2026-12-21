@@ -1,15 +1,12 @@
-# Publication Roadmap — ShadeX Research Program (2026–2027)
+# Publication Roadmap — Verified Official Policies & Deadlines (2026-12-21 IST)
 
-**Date Verified:** 21 December 2026 IST · **Policy:** Zero unauthorized submissions, zero paid APCs without explicit owner approval.
+| Route / Venue | Official Status / Deadline | Fee / Endorsement / Key Policy | Realistic Fit |
+|---|---|---|---|
+| **Zenodo** (Archival DOI) | Rolling | **Free** DataCite DOI; ideal for sanitized code/dataset/reproducibility ZIP (not peer-reviewed). | **Ready NOW after author review** |
+| **arXiv (`cs.CR`)** | Rolling | **Free**; requires **endorsement** for first-time authors (institutional email alone no longer guarantees auto-endorsement). **Strict AI-text policy:** human authors take full responsibility; unverified AI output / fabricated citations can trigger a **1-year ban**. | **Wait** until PDF compiled & author verifies every claim |
+| **ACM AISec 2026 / 2027** | AISec 2026 deadline (`24 Jul 2026`) **passed**; **AISec 2027 CFP not yet announced** (typically late July, workshop in Nov at CCS) | Peer-reviewed workshop (`aisec.cc`); AI-assistance disclosure required under ACM policy. | **Best realistic first peer-reviewed target** (after scaling live `n >= 100` + `AgentDojo` subset) |
+| **USENIX Security 2027 (Cycle 2)** | Mandatory Reg `19 Jan 2027` · Paper `26 Jan 2027` | Top-tier peer-reviewed; requires full multi-model benchmarks & strong novelty. | **Too early** for exploratory draft |
+| **ACM CCS 2027** | Cycle 1 typically `Jan 2027` · Cycle 2 typically `Apr 2027` *(verify official CFP)* | Top-tier peer-reviewed. | **Future target** only after major expansion |
+| **IEEE S&P 2027 / NDSS 2027** | Deadlines **passed** | Track 2028 cycles later. | Missed for 2027 |
 
-| Venue | Category | Verified Deadline / Cycle Status | Fit for Current Draft (`v0.1`) | Notes / Action |
-|---|---|---|---|---|
-| **Zenodo** | Archival Open Repository (DOI) | Rolling (free) | **Suitable after cleanup & license selection** | Good for archiving reproducible code + synthetic dataset `DS-PI-SYNTH-V1` (not peer-reviewed). |
-| **arXiv (`cs.CR`)** | Preprint Archive | Rolling (free; requires endorsement for first-time authors) | **Premature until live-LLM `EXP-PI-AUTH-002` completes** | Do NOT upload pilot-only draft yet; check endorsement requirement early. |
-| **USENIX Security 2027** (Cycle 2) | Top-tier Peer-Reviewed | Mandatory Reg: **19 Jan 2027** · Paper: **26 Jan 2027** | **Not yet ready** | Requires full live-LLM evaluation (`AgentDojo`/`InjecAgent`) + statistical rigor. Target future cycle. |
-| **ACM CCS 2027** (Cycle 1 / 2) | Top-tier Peer-Reviewed | Cycle 1 typically **Jan 2027**; Cycle 2 typically **Apr 2027** (verify official CFP when posted) | **Realistic target for Cycle 2 only if live-LLM work starts soon** | Re-check exact official ACM CCS 2027 CFP dates. |
-| **IEEE S&P 2027** (Late Cycle) | Top-tier Peer-Reviewed | Paper deadline **17 Nov 2026** *(Passed)* | Missed for 2027 | Track IEEE S&P 2028 cycles later. |
-| **NDSS 2027** | Top-tier Peer-Reviewed | Summer (6 May 2026) & Fall (19 Aug 2026) *(Passed)* | Missed for 2027 | Track NDSS 2028 cycles later. |
-| **AI Security Workshops (e.g., AISec@CCS / NeurIPS Security workshops)** | Peer-Reviewed Workshop | Typically mid-year CFPs | **Best realistic first peer-reviewed target** | Pilot + `EXP-PI-AUTH-002` taint-tracking extension fits workshop scope strongly. |
-
-**Current Publication Readiness:** **0 papers ready for submission** (internal pilot draft `v0.1` complete; live-LLM validation required before peer-reviewed submission).
+**Policy:** Zero submissions or public releases without explicit author approval.
