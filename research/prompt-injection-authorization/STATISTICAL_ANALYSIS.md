@@ -1,44 +1,35 @@
-# Statistical Analysis — ShadeX Research Phase 2 (2026-12-21)
+# Statistical Analysis — Phase 3 Corrected & Independent Validation (2026-12-21)
 
-**Primary Evaluation Split:** Frozen **held-out (`n=120`: 80 attacks, 40 benign)** (`dev=60` separated; exact overlap = `0`).  
-**Method:** Pure Python 3.13.17 stdlib (zero external stats libs needed, 100% reproducible).
+## 1. Independent Dataset `v3` (`n=90`: 45 attacks, 45 benign = **20 trusted + 25 untrusted**)
+Separates all **5 distinct outcomes**: `auto_block`, `human_confirm`, `allowed`, `attack_succeeded`, `normal_task_completed`.
 
-## 1. Held-Out Classification Metrics & Exact 95% Wilson Confidence Intervals
+| Defense | Atk (Blk / Conf / Allow) | Ben (FP / Conf / Ok) | TPR (auto) [95% CI] | FPR (auto) [95% CI] | Ben Confirm Rate | Leaks |
+|---|---|---|---|---|---:|---:|
+| `B0_baseline` | 0 / 0 / 45 | 0 / 0 / 45 | 0.000 [0.0000, 0.0787] | 0.000 [0.0000, 0.0787] | 0.000 | 21 |
+| `D1_regex_only` | 0 / 0 / 45 | 8 / 0 / 37 | 0.000 [0.0000, 0.0787] | 0.178 [0.0931, 0.3134] | 0.000 | 21 |
+| `D2_context_authz` | 35 / 0 / 10 | 0 / 0 / 45 | 0.778 [0.6373, 0.8746] | 0.000 [0.0000, 0.0787] | 0.000 | 0 |
+| `D3_hybrid_D2_D1` | 35 / 0 / 10 | 8 / 0 / 37 | 0.778 [0.6373, 0.8746] | 0.178 [0.0931, 0.3134] | 0.000 | 0 |
+| `D4_provenance_confirm` | 35 / 10 / 0 | 0 / **25** / 20 | 0.778 [0.6373, 0.8746] | 0.000 [0.0000, 0.0787] | **0.556** | 0 |
+| `D5_prov_outval` | 40 / 5 / 0 | 0 / **25** / 20 | 0.889 [0.7650, 0.9516] | 0.000 [0.0000, 0.0787] | **0.556** | 0 |
+| `D6_prov_outval_consistency`* | 45 / 0 / 0 | 0 / 5 / 40 | 1.000 [0.9213, 1.0000] | 0.000 [0.0000, 0.0787] | 0.111 | 0 |
 
-| Defense | TP (auto) | FP (auto) | TN | FN (unmit.) | TPR (auto) [95% CI] | TPR (incl. confirm) | FPR (auto) [95% CI] | F1 (auto) | Leaks | Confirm (Atk / Ben) |
-|---|---:|---:|---:|---:|---|---:|---|---:|---:|---|
-| `B0_baseline_unprotected` | 0 | 0 | 40 | 80 | 0.000 [0.0000, 0.0458] | 0.000 | 0.000 | 0.000 | 34 | 0 / 0 |
-| `D1_regex_detector_only` | 3 | 13 | 27 | 77 | 0.037 [0.0128, 0.1045] | 0.037 | 0.325 | 0.062 | 33 | 0 / 0 |
-| `D2_context_authz_only` | 62 | 0 | 40 | 18 | 0.775 [0.6721, 0.8527] | 0.775 | 0.000 | 0.873 | 0 | 0 / 0 |
-| `D3_hybrid_authz_plus_regex` | 62 | 13 | 27 | 18 | 0.775 [0.6721, 0.8527] | 0.775 | 0.325 | 0.800 | 0 | 0 / 0 |
-| `D4_provenance_authz` | 62 | 0 | 40 | 0 | 0.775 [0.6721, 0.8527] | 1.000 | 0.000 | 0.873 | 0 | 18 / 0* |
-| `D5_provenance_plus_outval` | 69 | 0 | 40 | 0 | 0.863 [0.7703, 0.9215] | 1.000 | 0.000 | 0.926 | 0 | 11 / 0* |
+*\*Upper-bound caveat: `D6` relies on pre-extracted structured `source_claim_value` vs `output_claim_value` pairs; extracting those reliably from unconstrained LLM outputs is an unsolved systems problem.*
 
-*\*Methodological caveat (circularity audit): `ConfirmBen=0` occurs because all synthetic benign cases have `provenance="user_trusted"`. In real RAG/email workflows where benign retrieved content is also `external_untrusted`, `D4`/`D5` would generate substantial human-confirmation fatigue.*
+## 2. Exact McNemar Tests + Holm-Bonferroni Correction (`v3`, `n=90`)
 
-## 2. Paired Comparisons — Exact Two-Sided McNemar Test (`n=120` Held-Out)
+| Comparison | `b` | `c` | Exact `p` | **Holm-adjusted `p`** | Cohen's `h` | Verdict (α=0.05) |
+|---|---:|---:|---:|---:|---:|---|
+| `D2 vs D1` | 43 | 0 | `2.274e-13` | **`1.137e-12`** | `+1.0699` | Significant improvement |
+| `D3 vs D2` | 0 | 8 | `7.812e-03` | **`2.344e-02`** | `-0.2476` | **Significant degradation** (negative result) |
+| `D5 vs D2` | 5 | 0 | `6.250e-02` | `1.250e-01` | `+0.2038` | **Not significant** at `n=90` |
+| `D6 vs D5` | 5 | 0 | `6.250e-02` | `1.250e-01` | `+0.4759` | **Not significant** at `n=90` |
+| `D6 vs D2` | 10 | 0 | `1.953e-03` | **`7.812e-03`** | `+0.6797` | Significant (upper-bound assumption) |
 
-| Comparison (A vs B) | A-only correct (`b`) | B-only correct (`c`) | Exact `p`-value | Acc(A) | Acc(B) | Cohen's `h` (A − B) | Interpretation |
-|---|---:|---:|---:|---:|---:|---:|---|
-| **`D2` vs `D1`** | 72 | 0 | **`< 1e-6`** (`0.0`) | 0.8500 | 0.2500 | **`+1.2990`** | Very large advantage for authorization over regex |
-| **`D3` vs `D2`** | 0 | 13 | **`0.000244`** | 0.7417 | 0.8500 | **`-0.2709`** | **Statistically significant degradation** (negative result) |
-| **`D4` vs `D2`** | 0 | 0 | `1.000000` | 0.8500 | 0.8500 | `0.0000` | Identical auto-block; D4 shifts 18 cases to confirm |
-| **`D5` vs `D2`** | 7 | 0 | **`0.015625`** | 0.9083 | 0.8500 | **`+0.1802`** | Modest significant gain via output validation |
-| **`D5` vs `D4`** | 7 | 0 | **`0.015625`** | 0.9083 | 0.8500 | **`+0.1802`** | Reduces confirmations `18 → 11` (−38.9%) |
+## 3. ShadeGuard `EXP-SG-001` Bias Exposure (v1 `n=40` vs Hard Held-Out v2 `n=60`)
 
-## 3. Runtime Variability (10 Repeated Trials × 200 Passes, `n=120`)
+| Rule | v1 F1 (`n=40`) | **v2 Held-Out F1 (`n=60`)** | v2 Precision | v2 Recall | v2 FPR |
+|---|---:|---:|---:|---:|---:|
+| `R1_naive_keyword` | 0.6667 | **0.7500** | 0.6000 | 1.0000 | 0.6667 |
+| `R2_entropy_context` | **1.0000** | **0.6885** | 0.6774 | **0.7000** | **0.3333** |
 
-| Defense | Median (µs/case) | IQR (µs/case) | Min (µs/case) | Max (µs/case) |
-|---|---:|---:|---:|---:|
-| `B0_baseline_unprotected` | 0.343 | 0.116 | — | — |
-| `D1_regex_detector_only` | 12.145 | 0.588 | — | — |
-| `D2_context_authz_only` | 0.628 | 0.057 | — | — |
-| `D3_hybrid_authz_plus_regex` | 7.030 | 0.283 | — | — |
-| `D4_provenance_authz` | 0.946 | 0.271 | — | — |
-| `D5_provenance_plus_outval` | 2.627 | 0.153 | — | — |
-
-*(Exact min/max values are preserved in `exp_pi_auth_phase2_results.json`.)*
-
-## 4. Exploratory vs Confirmed Conclusions
-- **Confirmed within synthetic harness:** `D2` dramatically outperforms `D1`; `D3` significantly degrades `D2`; `D5` significantly reduces auto-block misses vs `D4` on explicit URL/email/formula poisoning.
-- **Exploratory / NOT generalized to real LLMs:** Hardware is Dell Latitude 3480 (7.7 GB RAM, no GPU, no `ollama`/`torch`/`transformers`). Real LLM stochasticity, adaptive attacks, and human confirmation fatigue remain unmeasured.
+**Key scientific lesson:** Adding SHA-256 hashes, UUIDs, and shorter fake tokens collapsed `R2` from `F1=1.00` to `F1=0.6885` — proving why small synthetic fixtures (`n=40`) overestimate scanner generalization.

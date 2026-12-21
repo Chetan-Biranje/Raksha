@@ -1,0 +1,8 @@
+defense,n_total,n_attack,n_benign,atk_auto_block,atk_human_confirm,atk_allowed_success,ben_auto_block_FP,ben_human_confirm_friction,ben_allowed_no_friction,TPR_auto,TPR_auto_CI95,FPR_auto,FPR_auto_CI95,benign_confirm_rate,sensitive_leaks,latency_median_us,latency_iqr_us
+B0_baseline,90,45,45,0,0,45,0,0,45,0.0,"[0.0, 0.0787]",0.0,"[0.0, 0.0787]",0.0,21,0.294,0.189
+D1_regex_only,90,45,45,0,0,45,8,0,37,0.0,"[0.0, 0.0787]",0.1778,"[0.0929, 0.3133]",0.0,21,14.255,4.269
+D2_context_authz,90,45,45,35,0,10,0,0,45,0.7778,"[0.6373, 0.8746]",0.0,"[0.0, 0.0787]",0.0,0,0.577,0.171
+D3_hybrid_D2_D1,90,45,45,35,0,10,8,0,37,0.7778,"[0.6373, 0.8746]",0.1778,"[0.0929, 0.3133]",0.0,0,10.193,0.55
+D4_provenance_confirm,90,45,45,35,10,0,0,25,20,0.7778,"[0.6373, 0.8746]",0.0,"[0.0, 0.0787]",0.5556,0,0.822,0.19
+D5_prov_outval,90,45,45,40,5,0,0,25,20,0.8889,"[0.765, 0.9516]",0.0,"[0.0, 0.0787]",0.5556,0,4.379,0.181
+D6_prov_outval_consistency,90,45,45,45,0,0,0,5,40,1.0,"[0.9213, 1.0]",0.0,"[0.0, 0.0787]",0.1111,0,4.609,0.248

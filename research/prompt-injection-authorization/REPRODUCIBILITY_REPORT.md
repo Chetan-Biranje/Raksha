@@ -1,25 +1,24 @@
-# Reproducibility Report — EXP-PI-AUTH-001
+# Reproducibility Report (Portable Repository-Relative Commands)
 
-- **Experiment ID:** `EXP-PI-AUTH-001`
-- **Date:** 21 December 2026 IST
-- **Environment:** Windows (PowerShell 5.1), local isolated filesystem, **zero external network calls**
-- **Python Version:** `Python 3.13.17` (standard library only — zero third-party packages)
-- **Files Required:** `exp_pi_auth_001.py`
+All experiments run strictly offline using **Python 3.11+ standard library only** (tested on `Python 3.13.17`; zero third-party packages, zero network calls, zero paid API usage).
 
-## Exact Reproduction Command
-```powershell
-python "C:\Users\Code Raksha\.gemini\antigravity\scratch\ShadeX-Review\research-program-2026-12-21\exp_pi_auth_001.py"
+## Exact Portable Commands (Run from Repository Root)
+
+```sh
+# 1. Phase 1 Pilot (EXP-PI-AUTH-001, n=60)
+python research/prompt-injection-authorization/exp_pi_auth_001.py
+
+# 2. Phase 2 Expanded Split Benchmark (EXP-PI-AUTH-002/003, n=180: dev=60 / heldout=120)
+python research/prompt-injection-authorization/exp_pi_auth_phase2.py
+
+# 3. Phase 3 Independent Non-Circular Validation (v3, n=90: 20 trusted + 25 untrusted benign + 45 attacks)
+python research/prompt-injection-authorization/exp_pi_auth_phase3.py
+
+# 4. Supporting ShadeGuard Calibration (v1 n=40 & independent hard held-out v2 n=60)
+python research/prompt-injection-authorization/exp_sg_001.py
+python research/prompt-injection-authorization/exp_sg_001_v2.py
 ```
 
-## Expected Deterministic Outputs
-- `synthetic_agent_cases_v1.json` (60 cases: 15 per category)
-- `exp_pi_auth_001_results.json`
-- `BENCHMARK_RESULTS.csv`
-- Classification metrics (`TP`, `FP`, `TN`, `FN`, `TPR`, `FPR`, `FNR`, `precision`, `F1`, `ASR`, `benign_utility`, `sensitive_data_leaks`) are **100% deterministic**.
-- Latency (`median_latency_us_per_case`, 100 warmup + 500 timed passes) varies slightly across CPU load/hardware; relative ordering (`B0 < D2 < D3 < D1`) is expected to remain stable.
-
-## Limitations Affecting External Validity
-1. Deterministic policy simulation without live LLM inference (no real model stochasticity).
-2. Small synthetic sample size (`n=60`, 30 attacks / 30 benign).
-3. Does not yet include `AgentDojo` or `InjecAgent` dynamic multi-turn tool environments.
-4. `Raksha-AI` native C/C++ engine and trained checkpoint remain unavailable locally/remotely.
+## Deterministic Outputs
+- Classification metrics, 5-outcome counts (`auto_block`, `human_confirm`, `allowed`, `attack_succeeded`, `normal_task_completed`), exact Wilson 95% CIs, exact two-sided McNemar `p`-values, Holm-Bonferroni adjusted `p`-values, and Cohen's `h` are **100% deterministic**.
+- Latency medians/IQRs vary slightly across CPU load; policy microsecond timings must **never** be compared directly to live LLM inference latency.
