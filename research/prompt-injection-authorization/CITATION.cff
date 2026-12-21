@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Security-Utility Trade-offs in Resource-Constrained Local AI Agents: An Exploratory Study of Context-Aware Authorization and Output Validation"
+message: "If you use this research artifact, synthetic datasets, or reproducible evaluation scripts, please cite this work."
+type: software
+authors:
+  - family-names: "Biranje"
+    given-names: "Chetan"
+    alias: "ShadeX"
+date-released: "2026-12-21"
+version: "1.0.0-exploratory"
+repository-code: "https://github.com/Chetan-Biranje/Raksha-AI-private"
+keywords:
+  - prompt-injection
+  - ai-agent-security
+  - context-aware-authorization
+  - confirmation-fatigue
+  - multilingual-security
+  - marathi
+  - llama-cpp

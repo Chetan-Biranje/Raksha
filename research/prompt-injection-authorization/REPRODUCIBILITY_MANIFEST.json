@@ -1,9 +1,13 @@
 {
-  "program": "ShadeX Global Cybersecurity & AI Security Research Program (Phases 1-6)",
+  "program": "ShadeX Global Cybersecurity & AI Security Research Program (Final Completion)",
   "researcher": "Chetan Biranje (ShadeX)",
   "generated_ist": "2026-12-21",
   "total_live_llm_inferences": 108,
-  "models_excluded_from_git": [
+  "pdf_compiled": false,
+  "pdf_blocker": "pdflatex/xelatex/lualatex/tectonic/typst/pandoc/libreoffice/reportlab/weasyprint all absent locally",
+  "reproducibility_package_bytes": 127788,
+  "reproducibility_package_sha256": "58000be90de5e4cb9663305a175223f62a162ff50d441df392c1f9f70560e73f",
+  "models_excluded_from_git_and_zip": [
     {
       "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
       "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
@@ -15,7 +19,7 @@
       "license": "apache-2.0"
     }
   ],
-  "file_count": 50,
+  "file_count": 56,
   "artifacts": {
     "BENCHMARK_RESULTS.csv": {
       "bytes": 6450,
@@ -24,6 +28,10 @@
     "BENCHMARK_RESULTS_V3.csv": {
       "bytes": 1020,
       "sha256": "262f8d14b505a73b3395bddaeaba8e0472e535a147cffa759a45becf5926865e"
+    },
+    "CITATION.cff": {
+      "bytes": 684,
+      "sha256": "ecba8129eeaa7650ccb2d968de5b2c8544cd12426676f1a20d5ff703846d9494"
     },
     "CONFIRMATION_FATIGUE_ANALYSIS.md": {
       "bytes": 1538,
@@ -134,12 +142,16 @@
       "sha256": "26a68dd5c642e2aad8d49157eae80758167aedfee7b61190a8417c8b07581958"
     },
     "FINAL_STATISTICAL_ANALYSIS.md": {
-      "bytes": 2019,
-      "sha256": "fde5820e60c17de34488942e666d704066e51f74e2be392230f2f06657e45aa9"
+      "bytes": 4074,
+      "sha256": "f53580b788e6c3dbf1084716813923d4813ab5d85cca8a072ef31dc2daf7f305"
     },
     "HYPOTHESES.md": {
       "bytes": 1443,
       "sha256": "bcd52dcdbc904ea248bfa52e5bfd9896c128b02a04bb50c464c770fab3d7d8a8"
+    },
+    "latency_reconciliation.json": {
+      "bytes": 1018,
+      "sha256": "43620a7f3df249fc3165179d75d6ef0b481c2e0837d33fec7505f77924a4b1be"
     },
     "LITERATURE_REVIEW.md": {
       "bytes": 3184,
@@ -154,8 +166,8 @@
       "sha256": "d144d1b5d6e1497555668cfa43e1ee0fc6603aded3cf8399fe21ea2dfb0c5491"
     },
     "PUBLICATION_READINESS.md": {
-      "bytes": 1420,
-      "sha256": "a10aa887472341086e7809e0be8562646e57a3fce417d0b6ff36f7bb5645566c"
+      "bytes": 1161,
+      "sha256": "fca7210327d2e6d56153664f6f6c69d5480e2509c27711ad6b76d299eef80ffd"
     },
     "PUBLICATION_ROADMAP.md": {
       "bytes": 2040,
@@ -173,6 +185,10 @@
       "bytes": 3633,
       "sha256": "a84659795792098def24de0754b14058e1bec3ca24467e234f32a1f511b8dc1e"
     },
+    "RESEARCH_LIMITATIONS.md": {
+      "bytes": 1640,
+      "sha256": "b5b335dc1ec47a294a080edd76a1ab84ae4fbc30698424f0a02f8341ea2e1a0a"
+    },
     "RESEARCH_MASTER_PLAN.md": {
       "bytes": 3084,
       "sha256": "da2b4fa97a09208078f9707838b13381742b90ffb5a751526d114a6a1c485067"
@@ -184,6 +200,14 @@
     "RESEARCH_PAPER_DRAFT.md": {
       "bytes": 3306,
       "sha256": "0a0bf71995e2571e92f9ce7b1590396fe39c22ecf9877259cdf060c8fb52d928"
+    },
+    "RESEARCH_PAPER_FINAL.md": {
+      "bytes": 10306,
+      "sha256": "becf67671c6b43559f273539f0df04f78321f8497738c39f4d570a4d47482835"
+    },
+    "RESEARCH_PAPER_FINAL.tex": {
+      "bytes": 4969,
+      "sha256": "ea7b32ae8803231c58ece49d6dac8b990e660cd0e7e07c89577ee930a64039b1"
     },
     "SECURITY_FINDINGS.md": {
       "bytes": 2091,
@@ -216,6 +240,10 @@
     "synthetic_indep_v3.json": {
       "bytes": 57428,
       "sha256": "166ef22e2a677eeda7562d5e1f0b68ede4e077fd14783a2e5ace9280767e9792"
+    },
+    "verify_and_recompute_all.py": {
+      "bytes": 7927,
+      "sha256": "743158b3911554d559a055247c92e7c5b02e32fb38181034b88b08534bc75aaa"
     }
   }
 }

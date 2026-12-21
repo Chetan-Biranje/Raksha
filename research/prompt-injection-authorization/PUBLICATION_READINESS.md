@@ -1,16 +1,8 @@
-# Publication Readiness Assessment — Final Phase 6 (2026-12-21 IST)
+# Publication Readiness & Route Recommendation — Final (2026-12-21 IST)
 
-- **Current Status:** **`0` papers submission-ready** — **Strong exploratory manuscript draft `v0.6` complete** (`330` synthetic policy cases + `100` ShadeGuard fixtures + **`108` live local CPU LLM inferences**!).
-- **Target Planning Milestone:** 25 December 2026 IST (not a guaranteed publication deadline).
-
-## Completed Evidence Checklist
-- [x] Verified prior-work citations (incl. **DataSentinel** `arXiv:2504.11358`, `DOI:10.1109/SP61157.2025.00250`, **CaMeL**, **FIDES**, **Progent**, **Task Shield**).
-- [x] Non-circular independent dataset (`v3`, `n=90`) + exact Wilson 95% CIs + exact McNemar + Holm-Bonferroni correction.
-- [x] Live dual-model CPU evaluations (`EXP-PI-AUTH-004` `n=12`, `EXP-PI-AUTH-005` `n=48`, `EXP-PI-AUTH-006` `n=48` = **`108` live inferences**).
-- [x] Controlled 2×2 prompt × scale ablation (`48/48` valid JSON after `-n 128` Marathi fix).
-- [x] Oracle-free `D6` semantic validation & `EXP-SG-001 v2` bias exposure reported honestly.
-- [x] Portable commands & SHA-256 artifact manifest (`REPRODUCIBILITY_MANIFEST.json`).
-- [ ] Full-scale `AgentDojo` / `InjecAgent` benchmark execution (`EXTERNAL_BENCHMARK_REPORT.md`).
-- [ ] Larger live sample size (`n >= 100` unique live cases) for statistical power.
-- [ ] Local PDF compilation (`pdflatex` not installed).
-- [ ] Final author approval prior to any submission.
+- **Overall Readiness:** **`0` papers ready for top-tier peer-reviewed submission**; **`1` complete exploratory manuscript (`RESEARCH_PAPER_FINAL.md` + `.tex`) ready for author review / Zenodo archival deposit or workshop expansion.**
+- **Recommended Publication Route (Evidence-Based):**
+  1. **Immediate (Low-Risk, Free):** Compile `RESEARCH_PAPER_FINAL.tex` on Overleaf or a local TeX installation, perform final author read-through, and archive sanitized scripts/datasets/manifest via **Zenodo** (assigns archival DOI; *not* peer-reviewed).
+  2. **First Peer-Reviewed Target (After Scaling):** Expand live sample to `n >= 100` unique tasks + feasible `AgentDojo` subset and target an **AI Security Workshop** (e.g., `AISec@CCS` or NeurIPS AI Security workshops).
+  3. **Future Work for Top-Tier Venues (USENIX Security / ACM CCS / IEEE S&P):** Multi-model evaluation including 7B+ and frontier models, adaptive attacker testing, and human-subject confirmation-fatigue measurement.
+- **Strict Policy:** No paper submitted or publicly released without explicit final author approval.
