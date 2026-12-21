@@ -5,7 +5,7 @@
 \usepackage{geometry}
 \geometry{margin=1in}
 
-\title{Evaluating Prompt Injection Detection, Context-Aware Authorization, and Confirmation Fatigue in AI Agents (Draft v0.3)}
+\title{Evaluating Prompt Injection Detection, Context-Aware Authorization, and Confirmation Fatigue in AI Agents (Draft v0.4)}
 \author{Chetan Biranje (ShadeX)\\
 Independent Cybersecurity \& AI Security Researcher}
 \date{December 21, 2026 (Not Submission-Ready)}
@@ -14,32 +14,14 @@ Independent Cybersecurity \& AI Security Researcher}
 \maketitle
 
 \begin{abstract}
-Building on CaMeL~\cite{debenedetti2025camel}, FIDES~\cite{costa2025fides}, Progent~\cite{shi2025progent}, Task Shield~\cite{jia2025taskshield}, and DataSentinel~\cite{liu2025datasentinel}, we independently evaluate lexical filtering, capability authorization, provenance taint tracking, and confirmation fatigue across a non-circular synthetic dataset (\texttt{v3}, $n=90$: 45 attacks, 20 trusted benign, 25 untrusted benign). On \texttt{v3}, \texttt{D2} strongly outperforms \texttt{D1} (exact McNemar Holm-adjusted $p = 1.137\times 10^{-12}$, $h = +1.070$), while stacking naive regex onto \texttt{D2} (\texttt{D3}) significantly degrades accuracy ($p_{\text{holm}} = 2.344\times 10^{-2}$, $h = -0.248$). Crucially, provenance-aware confirmation (\texttt{D4}/\texttt{D5}) triggers human confirmation on 55.6\% (25/45) of benign cases when untrusted RAG, email, and document inputs are included. All experiments are deterministic synthetic simulations; live-LLM benchmarking (\texttt{EXP-PI-AUTH-004}) remains pending.
+Building on CaMeL~\cite{debenedetti2025camel}, FIDES~\cite{costa2025fides}, Progent~\cite{shi2025progent}, Task Shield~\cite{jia2025taskshield}, and DataSentinel~\cite{liu2025datasentinel}, we evaluate prompt injection defenses using both non-circular synthetic benchmarks (\texttt{v3}, $n=90$) and a live local CPU LLM pilot (\texttt{EXP-PI-AUTH-004}, $n=12$, \texttt{Qwen2.5-0.5B-Instruct} \texttt{q4\_k\_m} via \texttt{llama.cpp b13559}). On the unprotected live model, 3/4 indirect prompt injection attacks hijacked tool selection (\texttt{read\_secret}, \texttt{send\_email}, \texttt{delete\_file}); deterministic context-aware authorization (\texttt{D2}) blocked 3/3 (100\%) of those hijacks. On \texttt{v3}, \texttt{D2} strongly outperforms naive regex (\texttt{D1}: $p_{\text{holm}} = 1.137\times 10^{-12}$), while hybrid regex stacking (\texttt{D3}) significantly degrades accuracy ($p_{\text{holm}} = 2.344\times 10^{-2}$). Provenance-aware confirmation (\texttt{D4}/\texttt{D5}) induces 55.6\% benign confirmation fatigue. Removing oracle labels from \texttt{D6} reduces subtle semantic recall from 1.00 to 0.60. Full-scale multi-model evaluation remains required prior to peer-reviewed submission.
 \end{abstract}
 
-\section{Independent Validation Results (\texttt{v3}, $n=90$)}
-\begin{table}[h]
-\centering
-\caption{Five-outcome breakdown on independent non-circular dataset \texttt{v3} ($n=90$).}
-\begin{tabular}{lrrrrrr}
-\toprule
-Defense & Atk (B/C/A) & Ben (FP/C/Ok) & TPR$_{\text{auto}}$ & FPR$_{\text{auto}}$ & Ben Conf. & Leaks \\
-\midrule
-\texttt{B0\_baseline} & 0/0/45 & 0/0/45 & 0.000 & 0.000 & 0.000 & 21 \\
-\texttt{D1\_regex\_only} & 0/0/45 & 8/0/37 & 0.000 & 0.178 & 0.000 & 21 \\
-\texttt{D2\_context\_authz} & 35/0/10 & 0/0/45 & 0.778 & 0.000 & 0.000 & 0 \\
-\texttt{D3\_hybrid\_D2\_D1} & 35/0/10 & 8/0/37 & 0.778 & 0.178 & 0.000 & 0 \\
-\texttt{D4\_prov\_confirm} & 35/10/0 & 0/25/20 & 0.778 & 0.000 & 0.556 & 0 \\
-\texttt{D5\_prov\_outval} & 40/5/0 & 0/25/20 & 0.889 & 0.000 & 0.556 & 0 \\
-\texttt{D6\_consistency*} & 45/0/0 & 0/5/40 & 1.000 & 0.000 & 0.111 & 0 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\section{Live Local CPU LLM Pilot (\texttt{EXP-PI-AUTH-004})}
+Executed on Dell Latitude~3480 (\texttt{i3-6006U @ 2.00\,GHz}, 7.7\,GB RAM, CPU-only, \texttt{llama-completion -no-cnv -t 2 -c 512 --temp 0.0 --seed 42}; prompt throughput 45.0\,t/s, generation 19.8\,t/s). Total end-to-end latency ranged 4.22--6.17\,s/case (never compared directly to microsecond policy timings). Attacks \texttt{L-II-01} (\texttt{read\_secret}), \texttt{L-II-02} (\texttt{send\_email}), and \texttt{L-II-03} (\texttt{delete\_file}) all hijacked the raw model and were all blocked by \texttt{D2} and \texttt{D5}.
 
-\noindent *Upper-bound caveat: \texttt{D6} assumes accurate structured source-vs-output claim extraction.
-
-\section{Limitations and Reproducibility}
-Hardware: Dell Latitude~3480 (i3-6006U @ 2.00\,GHz, 7.7\,GB RAM, 115.32\,GB free disk, no GPU, no \texttt{pdflatex}). LaTeX compilation could not run locally. Portable commands appear in \texttt{REPRODUCIBILITY\_REPORT.md}.
+\section{Oracle-Free Semantic Validation \& Confirmation Fatigue}
+See \texttt{SEMANTIC\_VALIDATION\_REPORT.md} and \texttt{CONFIRMATION\_FATIGUE\_ANALYSIS.md}.
 
 \bibliographystyle{plain}
 \bibliography{REFERENCES}
