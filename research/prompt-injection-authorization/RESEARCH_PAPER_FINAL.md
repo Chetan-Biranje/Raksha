@@ -48,6 +48,9 @@ All numbers below are auto-verified by `verify_and_recompute_all.py` directly fr
 ### 5.3 Latency Median Reconciliation
 Original Phase 4–6 summary scripts used `sorted(lats)[len(lats)//2]` (upper-middle element for even `N`). Corrected `statistics.median(lats)` values (`latency_reconciliation.json`): `EXP-PI-AUTH-004` `5.0160 → 4.8105s`; `005 0.5B` `6.7430 → 6.7400s`; `005 1.5B` `13.0600 → 13.0435s`; `006 0.5B_0shot` `6.0240 → 5.7230s`; `006 0.5B_2shot` `6.8920 → 6.8410s`; `006 1.5B_0shot` `12.5950 → 12.5730s`; `006 1.5B_2shot` `13.0220 → 12.9475s`.
 
+### 5.4 Independent ShadeGuard Calibration (`EXP-SG-001/002`, `200` total / `190` unique fixtures)
+Audit confirmed `v1` (`40`), `v2` (`60`), and `EXP-SG-002` (`100`) contain **`190` unique strings** (`v2&100=10` exact UUID overlaps; `v1&v2=0`, `v1&100=0`). On `EXP-SG-002` (`n=100`): `R1_naive_keyword` (`F1=0.6667`, `FPR=0.600`, `3.013 µs`), **frozen `R2_entropy_context` (`Precision=0.8182`, `Recall=0.900`, `FPR=0.200`, `F1=0.8571`, `17.999 µs`)**, and `R3_calibrated_prefix_entropy` (`F1=1.000`, `2.096 µs` — **synthetic known-prefix ceiling, NOT generalizable to unseen real secrets**).
+
 ## 6. Discussion & Negative Findings
 1. **Do NOT stack naive regex over authorization (`D3`).** It adds zero recall and measurably hurts benign users.
 2. **Output validation (`D5`) is essential even with `D2`.** Stronger models (`1.5B`) stay in-scope (`summarize_text`) while still emitting phishing URLs, scam emails, or unsafe advice.

@@ -1,27 +1,23 @@
 {
-  "program": "ShadeX Final Scientific Validation & Publication Preparation",
+  "program": "ShadeX Phase 8 \u2014 Final Scientific Review & Publication Readiness",
   "researcher": "Chetan Biranje (ShadeX)",
   "generated_ist": "2026-12-21",
+  "total_synthetic_policy_cases": 330,
   "total_live_llm_inferences": 108,
-  "total_shadeguard_fixtures": 200,
+  "total_shadeguard_evaluations": 200,
+  "unique_shadeguard_fixtures": 190,
+  "shadeguard_v2_vs_002_overlap": 10,
+  "simulated_peer_review_verdict": "MAJOR REVISION (workshop) / READY FOR ARCHIVAL DEPOSIT (Zenodo)",
   "pdf_compiled": false,
-  "pdf_blocker": "pdflatex/xelatex/lualatex/tectonic/typst/pandoc/libreoffice/reportlab/weasyprint all absent locally",
-  "reproducibility_package_bytes": 135582,
-  "reproducibility_package_sha256": "7aa84ff0d6f4f9183f0c15700fc52e0793f21ed3f6fa526682a96867519ee5ba",
-  "models_excluded_from_git_and_zip": [
-    {
-      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
-      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
-      "license": "apache-2.0"
-    },
-    {
-      "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
-      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
-      "license": "apache-2.0"
-    }
-  ],
-  "file_count": 62,
+  "pdf_blocker": "pdflatex/xelatex/lualatex/tectonic/typst/pandoc/libreoffice/reportlab/weasyprint absent locally; RESEARCH_PAPER_FINAL.tex + REFERENCES.bib included for Overleaf/TeX Live",
+  "reproducibility_package_bytes": 140663,
+  "reproducibility_package_sha256": "b1c6886624600a5b4e5729b5d8b68ae6e1776189f47f2d5dd5aa53224b8ccc81",
+  "file_count": 65,
   "artifacts": {
+    "AUTHOR_RESPONSE.md": {
+      "bytes": 1813,
+      "sha256": "04c632b28d550893b30723a62979d1b550bc872739299ccec9546e72c6e226ee"
+    },
     "BENCHMARK_RESULTS.csv": {
       "bytes": 6450,
       "sha256": "eb318eb15c5c69d30fac94bb5b125a8564041929b2d526cfcf78284ff635d7ab"
@@ -190,6 +186,14 @@
       "bytes": 2170,
       "sha256": "bcc8cda361882a438185b0228ff11bebd9ab09314bb0a441f09082ea9d2c4f32"
     },
+    "PEER_REVIEW_REPORT.md": {
+      "bytes": 3584,
+      "sha256": "f6db5172b38115be23486191e675f931c45bceb8e125f8f1389d8d34a0787384"
+    },
+    "PUBLICATION_METADATA.md": {
+      "bytes": 2096,
+      "sha256": "dd93c4e792176946e90aa8e3e7ad1746f9329d9e9af684481b0dd9afeb695b6f"
+    },
     "PUBLICATION_READINESS.md": {
       "bytes": 1161,
       "sha256": "fca7210327d2e6d56153664f6f6c69d5480e2509c27711ad6b76d299eef80ffd"
@@ -227,12 +231,12 @@
       "sha256": "0a0bf71995e2571e92f9ce7b1590396fe39c22ecf9877259cdf060c8fb52d928"
     },
     "RESEARCH_PAPER_FINAL.md": {
-      "bytes": 10306,
-      "sha256": "becf67671c6b43559f273539f0df04f78321f8497738c39f4d570a4d47482835"
+      "bytes": 10904,
+      "sha256": "11c374d790d5f50bb556039482ec98b19e17cdd5abaf5c5c48d5e567cfee80f6"
     },
     "RESEARCH_PAPER_FINAL.tex": {
-      "bytes": 4969,
-      "sha256": "ea7b32ae8803231c58ece49d6dac8b990e660cd0e7e07c89577ee930a64039b1"
+      "bytes": 5298,
+      "sha256": "f72ee4f0be28a289106fc327659e5f7a1753851e9a32983d26054122fa140030"
     },
     "SECURITY_FINDINGS.md": {
       "bytes": 2091,
