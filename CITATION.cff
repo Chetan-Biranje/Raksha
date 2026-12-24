@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use or discuss this experimental software, cite the repository and exact commit inspected. Do not interpret this citation metadata as evidence of a validated model or production release."
+title: "Aelyrix"
+type: software
+authors:
+  - family-names: "Biranje"
+    given-names: "Chetan"
+repository-code: "https://github.com/Chetan-Biranje/Raksha-AI-private"
