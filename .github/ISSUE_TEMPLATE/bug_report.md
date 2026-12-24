@@ -1,7 +1,7 @@
 ---
 name: Bug report
 about: Report a reproducible defect in this project
- title: "[Bug]: "
+title: "[Bug]: "
 labels: bug
 assignees: ""
 ---
