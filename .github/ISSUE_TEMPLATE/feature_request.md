@@ -1,7 +1,7 @@
 ---
 name: Feature request
 about: Propose a scoped improvement
- title: "[Feature]: "
+title: "[Feature]: "
 labels: enhancement
 assignees: ""
 ---
