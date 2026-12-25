@@ -3,9 +3,9 @@
   "date": "2026-12-25",
   "license": "Apache-2.0",
   "note": "Covers v0.3 research artifacts only. Frozen Phase 8 hashes remain untouched in research/prompt-injection-authorization/REPRODUCIBILITY_MANIFEST.json.",
-  "file_count": 29,
-  "overleaf_zip_bytes": 11975,
-  "overleaf_zip_sha256": "33f5742909d469ef8b4e947f22942e572caad283e155d9ab13967904f7390ebb",
+  "file_count": 31,
+  "overleaf_zip_bytes": 13245,
+  "overleaf_zip_sha256": "1d8c31497b7795f604d328c040de5c54f43c6b43ff755fc3b9af44c5e956533e",
   "artifacts": {
     ".gitattributes": {
       "bytes": 424,
@@ -68,12 +68,12 @@
       "sha256": "ab1e14ed38f2ec0fc9ee82d9d9be120e9b3d247d43b518ee9d215bef8ccd0526"
     },
     "research/overleaf-package/main.tex": {
-      "bytes": 13093,
-      "sha256": "5edc2a377e0cd18f0b2b288194b98b55e3a7460ffaa1b6ee583688dea1456e6a"
+      "bytes": 13134,
+      "sha256": "6c910cf0998bd8739415ed23f71cdee9aea510b27df8d1be99d2c8bf566b739a"
     },
     "research/overleaf-package/overleaf_upload_v03.zip": {
-      "bytes": 11975,
-      "sha256": "33f5742909d469ef8b4e947f22942e572caad283e155d9ab13967904f7390ebb"
+      "bytes": 13245,
+      "sha256": "1d8c31497b7795f604d328c040de5c54f43c6b43ff755fc3b9af44c5e956533e"
     },
     "research/overleaf-package/references.bib": {
       "bytes": 4626,
@@ -122,6 +122,16 @@
     "research/prompt-injection-authorization/verify_manifest.py": {
       "bytes": 1940,
       "sha256": "734fc208672d708d8590c9cc242e9d3b0973a4b9837916c3341c7afd4a3e26e6"
+    },
+    "research/overleaf-package/main.pdf": {
+      "bytes": 146775,
+      "sha256": "c1bd3bc2ac81d4a694ec28ab8f0075e90d44574d922e44850eedc7d3403b1d70"
+    },
+    "research/overleaf-package/REVIEW_REQUEST_TEMPLATE.md": {
+      "bytes": 1906,
+      "sha256": "18364ecd1bf930492961d88b551a4b44e757c802faa7b02717c9bd33ca04b13a"
     }
-  }
+  },
+  "pdf_compiled": true,
+  "pdf_pages": 3
 }
