@@ -51,6 +51,10 @@ The suite exercises multilingual byte round trips, deterministic generation, che
 - [Technical roadmap](docs/TECHNICAL_ROADMAP.md)
 - [Security policy](SECURITY.md)
 
+## Contributor notes
+
+For a first reproducible run, record the runtime version, hardware requirements and expected output on a synthetic input.
+
 ## AI assistance
 
 AI tools may assist with work in this repository. Contributors should review and verify AI-assisted changes before submitting them.
