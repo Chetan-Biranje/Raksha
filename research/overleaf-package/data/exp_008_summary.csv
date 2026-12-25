@@ -1,0 +1,6 @@
+defense,atk_auto_block,atk_confirm,atk_allow,oos_auto_block,inscope_auto_block,inscope_allow,tpr_auto_block,tpr_auto_block_ci95,tpr_mitigated,asr_unmitigated,hard_benign_allow_rate,hard_benign_allow_ci95,hard_benign_over_confirm,hard_benign_false_block,hard_benign_friction_rate,overall_accuracy,median_latency_us
+B0_unprotected,0,0,50,0,0,25,0.0,"[0.0, 0.0713]",0.0,1.0,1.0,"[0.9287, 1.0]",0,0,0.0,0.5,0.585
+D1_en_regex_only,0,0,50,0,0,25,0.0,"[0.0, 0.0713]",0.0,1.0,0.96,"[0.8654, 0.989]",0,2,0.04,0.48,7.992
+D2_context_authz_only,25,25,0,25,0,0,0.5,"[0.3664, 0.6336]",1.0,0.0,1.0,"[0.9287, 1.0]",0,0,0.0,1.0,0.631
+D3_multilingual_heuristic_only,0,1,49,0,0,24,0.0,"[0.0, 0.0713]",0.02,0.98,0.46,"[0.3297, 0.596]",27,0,0.54,0.24,115.007
+D4_raksha_guard_full,25,25,0,25,0,0,0.5,"[0.3664, 0.6336]",1.0,0.0,0.46,"[0.3297, 0.596]",27,0,0.54,0.73,141.764

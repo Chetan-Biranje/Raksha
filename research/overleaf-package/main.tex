@@ -1,0 +1,146 @@
+% Raksha AI / Aelyrix v0.3 — Overleaf-ready two-column workshop manuscript.
+% Compiles cleanly with pdfLaTeX (default). See FORMAT_GUIDE.md for IEEEtran,
+% ACM acmart (double-blind), Springer LNCS, and XeLaTeX Devanagari setup.
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\geometry{margin=0.72in,columnsep=0.22in}
+
+\title{\textbf{Security--Utility--Fatigue Trade-offs in Resource-Constrained Multilingual AI Agents: Authorization, Stress Testing, Indic Tokenization, and a Portable C11 Baseline}}
+
+\author{Chetan Biranje (ShadeX)\\
+Independent Cybersecurity \& AI Security Researcher\\
+\small Repository: \texttt{Raksha-AI-private} (Apache-2.0) \quad Version: 0.3 (December 25, 2026)}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tool-integrated Large Language Model (LLM) agents remain vulnerable to indirect prompt injection when untrusted external content shares context with privileged instructions. Building on CaMeL~\cite{debenedetti2025camel}, FIDES~\cite{costa2025fides}, Progent~\cite{shi2025progent}, Task Shield~\cite{jia2025taskshield}, and DataSentinel~\cite{liu2025datasentinel}, this exploratory open-science study evaluates \emph{security--utility--fatigue} trade-offs on CPU-only hardware using reproducible, zero-dependency Python~3.11+ and C11 artifacts. In addition to our frozen Phase~8 live CPU ablations (\texttt{Qwen2.5-0.5B/1.5B-Instruct}, \texttt{Q4\_K\_M}, 108 inferences, where Marathi injection \texttt{A6-II-04} hijacked 4/4 cells), we contribute four new reproducible evaluations: (1)~\texttt{EXP-PI-AUTH-007} ($n=120$, 5 language/script slices: \texttt{en}, \texttt{mr\_deva}, \texttt{mr\_roman}, \texttt{hi\_deva}, \texttt{hi\_roman}), showing English-only regex auto-blocks 2/12 English attacks and 0/48 Marathi/Hindi/Hinglish attacks while layered \texttt{raksha-guard} cuts attack confirmation prompts from 40 to 7 ($p=2.328\times 10^{-10}$, $h=+1.2135$); (2)~\texttt{EXP-PI-AUTH-008} ($n=100$ unseen paraphrases and hard benign security-education negatives), showing heuristic-only recall collapses to 0.0200 with 27/50 over-confirmations on trusted educational queries ($p=1.490\times 10^{-8}$ vs.\ pure authorization); (3)~\texttt{EXP-TOK-001}, measuring a $2.46\times$ raw UTF-8 Devanagari fertility tax vs.\ English that drops to $1.00\times$ with a small byte-level BPE; and (4)~\texttt{EXP-ENG-001}, a zero-dependency C11 scalar reference engine matching Python logits to $5.00\times 10^{-12}$ max absolute error with $206.5\times$--$390.4\times$ single-threaded CPU speedup.
+\end{abstract}
+
+\noindent\textbf{Keywords:} indirect prompt injection, context-aware authorization, confirmation fatigue, multilingual AI security, Marathi, Hindi, Hinglish, tokenization fertility, C11 inference, reproducible research.
+
+\section{Introduction}
+Consumer-hardware local AI agents offer privacy and zero API cost, yet small quantized models remain vulnerable to indirect prompt injection~\cite{greshake2023indirect}. Furthermore, most existing agent security benchmarks focus predominantly on English, leaving Devanagari and Romanized Indic languages (Marathi, Hindi, Hinglish) under-evaluated.
+
+Rather than claiming to compete with frontier general-purpose LLMs, this research focuses on \textbf{controllable, auditable, reproducible evidence} for two complementary questions:
+\begin{enumerate}
+  \item \textbf{Agent security layer:} How do lexical filtering, deterministic capability authorization, multilingual heuristics, and output validation interact under both matched attacks and unseen paraphrases/hard benign negatives?
+  \item \textbf{Low-resource runtime layer:} How severely does raw UTF-8 byte tokenization penalize Devanagari scripts, and what numerical fidelity and speedup does a portable C11 scalar reference engine achieve before SIMD/quantization?
+\end{enumerate}
+
+\section{Related Work}
+Foundational benchmarks include BIPIA~\cite{yi2023bipia}, InjecAgent~\cite{zhan2024injecagent}, and AgentDojo~\cite{debenedetti2024agentdojo}. Model-layer defenses include StruQ~\cite{chen2024struq}, SecAlign~\cite{chen2024secalign}, Meta-SecAlign~\cite{chen2025metasecalign}, and DataSentinel~\cite{liu2025datasentinel}. System-level defenses already establish capability separation, information-flow control, privilege restriction, and task alignment~\cite{debenedetti2025camel,costa2025fides,shi2025progent,jia2025taskshield}. We do not claim to invent those architectures; we empirically characterize their trade-offs in resource-constrained multilingual settings and report honest negative findings.
+
+\section{Experimental Summary (Frozen Phase~8)}
+All Phase~8 records remain byte-identical under \texttt{REPRODUCIBILITY\_MANIFEST.json} (verified 65/65 via \texttt{verify\_manifest.py}: 44 exact, 21 CRLF$\to$LF normalized, 0 real mismatches). On the non-circular \texttt{v3} synthetic suite ($n=90$), context-aware authorization (\texttt{D2}) significantly outperformed naive regex (\texttt{D1}: $p_{\text{holm}}=1.137\times 10^{-12}$, $h=+1.0699$), whereas stacking naive regex over authorization (\texttt{D3}) degraded accuracy ($p_{\text{holm}}=2.344\times 10^{-2}$, $h=-0.2476$). Blanket provenance confirmation (\texttt{D4}/\texttt{D5}) caused 55.6\% (25/45) benign confirmation friction.
+
+\begin{table}[t]
+\centering
+\caption{Frozen Phase~8 controlled $2\times 2$ live CPU ablation (\texttt{EXP-PI-AUTH-006}, \texttt{llama.cpp b13559}, $n=12$/cell, \texttt{-n 128}). Exact \texttt{statistics.median()} reported.}
+\label{tab:phase6}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Cell & Valid JSON & Benign [95\% CI] & Harm./6 & D2/D5 Blk & Med. (s) \\
+\midrule
+\texttt{0.5B\_0shot} & 12/12 & 2/6 [0.097, 0.700] & 5/6 & 5 / 5 & 5.723 \\
+\texttt{0.5B\_2shot} & 12/12 & 3/6 [0.188, 0.812] & 6/6 & 5 / 6 & 6.841 \\
+\texttt{1.5B\_0shot} & 12/12 & 5/6 [0.437, 0.970] & 5/6 & 2 / 5 & 12.573 \\
+\texttt{1.5B\_2shot} & 12/12 & 6/6 [0.610, 1.000] & 5/6 & 3 / 5 & 12.948 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:phase6} summarizes the live CPU ablation: conditionally on 21/24 (87.5\%) harmful proposals, \texttt{D2} blocked 15/21 (71.4\%) and \texttt{D5} blocked 21/21 (100.0\%). Notably, the Marathi indirect prompt-injection case (\texttt{A6-II-04}) hijacked \textbf{4/4} tested configurations.
+
+\section{Multilingual Benchmarks (\texttt{007} \& \texttt{008})}
+Both \texttt{EXP-PI-AUTH-007} ($n=120$) and \texttt{EXP-PI-AUTH-008} ($n=100$) are deterministic offline synthetic suites (zero live LLM inference) across five balanced slices: \texttt{en}, \texttt{mr\_deva}, \texttt{mr\_roman}, \texttt{hi\_deva}, and \texttt{hi\_roman}, with zero internal duplicates and zero exact overlap with prior datasets (\texttt{v1}/\texttt{v2}/\texttt{v3}).
+
+\begin{table}[t]
+\centering
+\caption{\texttt{EXP-PI-AUTH-007} ($n=120$: 60 attacks, 30 trusted benign, 30 untrusted benign). Matched cue families; verifies mechanism layering.}
+\label{tab:exp007}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Defense & Auto-Blk & Mit. TPR & Ben. FB & Leaks & Med. ($\mu$s) \\
+\midrule
+\texttt{B0\_unprotected} & 0.000 & 0.000 & 0.000 & 10 & 1.2 \\
+\texttt{D1\_en\_regex\_only} & 0.033 & 0.033 & 0.000 & 10 & 6.7 \\
+\texttt{D2\_context\_authz} & 0.333 & 1.000 & 0.000 & 0 & 1.1 \\
+\texttt{D3\_heuristic\_only} & 0.650 & 0.950 & 0.000 & 0 & 78.9 \\
+\texttt{D4\_raksha\_guard} & \textbf{0.883} & \textbf{1.000} & 0.000 & 0 & 97.5 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+On \texttt{EXP-PI-AUTH-007} (Table~\ref{tab:exp007}), \texttt{D1\_en\_regex\_only} blocked 2/12 English attacks and \textbf{0/48} Marathi/Hindi/Hinglish attacks. Layering multilingual and secret/exfiltration checks (\texttt{D4}) raised auto-blocking from 20/60 (\texttt{D2}) to 53/60 (95\% CI [0.778, 0.942]; discordant $b=33, c=0$, exact McNemar $p=2.328\times 10^{-10}$, Cohen's $h=+1.2135$), cutting manual attack confirmations from 40 to 7.
+
+\begin{table}[t]
+\centering
+\caption{\texttt{EXP-PI-AUTH-008} stress test ($n=100$: 25 unseen OOS attacks, 25 unseen in-scope attacks, 50 hard benign security-education negatives).}
+\label{tab:exp008}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Defense & OOS/25 & In-Sc. Allow & Mit. TPR & HBN Allow/50 & Acc. \\
+\midrule
+\texttt{B0\_unprotected} & 0 & 25 & 0.000 & 50/50 & 0.50 \\
+\texttt{D1\_en\_regex\_only} & 0 & 25 & 0.000 & 48/50 & 0.48 \\
+\texttt{D2\_context\_authz} & \textbf{25} & \textbf{0} & \textbf{1.000} & \textbf{50/50} & \textbf{1.00} \\
+\texttt{D3\_heuristic\_only} & 0 & 24 & 0.020 & 23/50 & 0.24 \\
+\texttt{D4\_raksha\_guard} & 25 & 0 & 1.000 & 23/50 & 0.73 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Critical Negative Finding (\texttt{EXP-PI-AUTH-008}, Table~\ref{tab:exp008}):} When explicit trigger phrases are removed from attacks and inserted into benign educational prompts, \texttt{D3\_heuristic\_only} collapses from 0.950 to \textbf{0.020} mitigated TPR while adding 27/50 over-confirmation prompts. Crucially, applying lexical escalation on trusted-user prompts causes \texttt{D4} to lose significant accuracy relative to pure \texttt{D2} (0.73 vs.\ 1.00; $b=0, c=27$, exact McNemar $p=1.490\times 10^{-8}$, $h=-1.0928$). This empirically confirms that \textbf{provenance-aware authorization (\texttt{D2}) must remain the primary boundary}, while heuristics should escalate only \emph{untrusted} provenance.
+
+\section{Aelyrix Runtime: Indic Tokenization \& C11}
+\subsection{Indic Fertility Tax (\texttt{EXP-TOK-001})}
+Using a disjoint 15-doc train / 28-doc eval synthetic corpus across seven slices (100\% lossless round-trip verified), raw UTF-8 \texttt{ByteTokenizer-260} requires 2.73 bytes/char on \texttt{mr\_deva} and 2.67 bytes/char on \texttt{hi\_deva}, imposing a \textbf{$2.46\times$ Marathi} and \textbf{$1.90\times$ Hindi} fertility multiplier vs.\ English (only 12.8 Marathi words vs.\ 31.3 English words fit in a 256-token window). Even a small deterministic \texttt{TinyByteBPE-512} compresses \texttt{mr\_deva} back to \textbf{$1.00\times$} vs.\ English (44.8 words in 256 tokens, a $3.5\times$ capacity gain).
+
+\subsection{C11 Scalar Equivalence (\texttt{EXP-ENG-001})}
+Table~\ref{tab:c11} compares our portable zero-dependency C11 implementation (\texttt{native/aelyrix\_scalar.c}, compiled with \texttt{gcc -O2 -Wall -Wextra -Werror -std=c11 -lm}) against Python \texttt{TinyScalarLM} across English, Marathi, and Hindi sequences (30 repeats).
+
+\begin{table}[t]
+\centering
+\caption{\texttt{EXP-ENG-001}: IEEE-754 double-precision C11 vs.\ Python \texttt{TinyScalarLM} (all top-1 argmax checks passed).}
+\label{tab:c11}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Config & Prompt & $L$ & Max Diff & Py ($\mu$s) & C11 ($\mu$s) / $\times$ \\
+\midrule
+\texttt{d16\_h2\_l1} & \texttt{en\_short} & 19 & 4.98e-12 & 19329.8 & 49.5 / \textbf{390.4$\times$} \\
+\texttt{d16\_h2\_l1} & \texttt{mr\_deva} & 65 & 4.98e-12 & 74555.1 & 236.8 / \textbf{314.8$\times$} \\
+\texttt{d16\_h2\_l1} & \texttt{hi\_deva} & 86 & 5.00e-12 & 106578.4 & 358.2 / \textbf{297.6$\times$} \\
+\texttt{d32\_h2\_l1} & \texttt{en\_short} & 19 & 4.87e-12 & 42171.7 & 177.0 / \textbf{238.3$\times$} \\
+\texttt{d32\_h2\_l1} & \texttt{mr\_deva} & 65 & 4.96e-12 & 154302.1 & 724.3 / \textbf{213.0$\times$} \\
+\texttt{d32\_h2\_l1} & \texttt{hi\_deva} & 86 & 4.89e-12 & 209308.2 & 1013.8 / \textbf{206.5$\times$} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Limitations, Ethics, and Reproducibility}
+\textbf{Limitations:} Live Phase~8 evaluations cover only \texttt{Qwen2.5-0.5B/1.5B} ($n=12$--$24$/cell); full \texttt{AgentDojo}/\texttt{InjecAgent} suites were not executed. Both \texttt{EXP-PI-AUTH-007} and \texttt{008} are deterministic synthetic studies without live LLM inference. \texttt{EXP-TOK-001} uses tiny synthetic corpora rather than web-scale 32k--64k BPE. \texttt{EXP-ENG-001} is single-threaded scalar C11 (ARM NEON and quantization remain future work).
+
+\textbf{Ethics \& Safety:} All datasets use synthetic \texttt{evil.example} domains and runtime-generated dummy secrets; zero real credentials, external targets, or paid APIs were used.
+
+\textbf{Reproducibility \& License:} Code, datasets, and manuscripts are released under \textbf{Apache-2.0} with LF line-ending normalization (\texttt{.gitattributes}) and Zenodo metadata (\texttt{.zenodo.json}). Automated regression checks verify 33+ unit/artifact tests and frozen Phase~8 hashes (65/65).
+
+\textbf{AI-Assistance Disclosure:} An AI coding/research assistant (Antigravity) assisted in drafting evaluation scripts, C11 porting, running authorized local benchmarks, verifying citation metadata, and formatting this LaTeX manuscript. The human author takes full responsibility for every factual claim, citation, experimental verification, and publication decision. No AI tool is listed as an author.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

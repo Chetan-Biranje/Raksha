@@ -1,0 +1,75 @@
+{
+  "experiment_id": "EXP-ENG-001",
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "flags": "-O2 -Wall -Wextra -Werror -std=c11 -lm",
+  "repeats_per_case": 30,
+  "equivalence_gate_1e_5_passed": true,
+  "max_abs_diff_overall": 5e-12,
+  "all_top1_match": true,
+  "rows": [
+    {
+      "config": "d16_h2_l1",
+      "prompt": "en_short",
+      "seq_len": 19,
+      "max_abs_diff": 4.98e-12,
+      "top1_match": true,
+      "python_median_us": 19329.78,
+      "c11_median_us": 49.51,
+      "speedup_x": 390.39
+    },
+    {
+      "config": "d16_h2_l1",
+      "prompt": "mr_deva",
+      "seq_len": 65,
+      "max_abs_diff": 4.98e-12,
+      "top1_match": true,
+      "python_median_us": 74555.13,
+      "c11_median_us": 236.83,
+      "speedup_x": 314.8
+    },
+    {
+      "config": "d16_h2_l1",
+      "prompt": "hi_deva",
+      "seq_len": 86,
+      "max_abs_diff": 5e-12,
+      "top1_match": true,
+      "python_median_us": 106578.41,
+      "c11_median_us": 358.17,
+      "speedup_x": 297.56
+    },
+    {
+      "config": "d32_h2_l1",
+      "prompt": "en_short",
+      "seq_len": 19,
+      "max_abs_diff": 4.87e-12,
+      "top1_match": true,
+      "python_median_us": 42171.7,
+      "c11_median_us": 176.97,
+      "speedup_x": 238.3
+    },
+    {
+      "config": "d32_h2_l1",
+      "prompt": "mr_deva",
+      "seq_len": 65,
+      "max_abs_diff": 4.96e-12,
+      "top1_match": true,
+      "python_median_us": 154302.15,
+      "c11_median_us": 724.29,
+      "speedup_x": 213.04
+    },
+    {
+      "config": "d32_h2_l1",
+      "prompt": "hi_deva",
+      "seq_len": 86,
+      "max_abs_diff": 4.89e-12,
+      "top1_match": true,
+      "python_median_us": 209308.24,
+      "c11_median_us": 1013.79,
+      "speedup_x": 206.46
+    }
+  ],
+  "limitations": [
+    "Single-threaded portable C11 scalar double-precision kernel (no NEON/AVX/quantization yet); establishes the golden native baseline before SIMD optimization.",
+    "TinyScalarLM is a seeded experimental reference architecture, not a trained LLM."
+  ]
+}
