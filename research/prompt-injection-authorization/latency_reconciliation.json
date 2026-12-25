@@ -1,0 +1,44 @@
+[
+  {
+    "series": "EXP-PI-AUTH-004",
+    "saved_upper_mid_s": 5.016,
+    "true_median_s": 4.8105,
+    "diff_s": -0.2055
+  },
+  {
+    "series": "EXP-PI-AUTH-005 Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "saved_upper_mid_s": 6.743,
+    "true_median_s": 6.74,
+    "diff_s": -0.003
+  },
+  {
+    "series": "EXP-PI-AUTH-005 Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "saved_upper_mid_s": 13.06,
+    "true_median_s": 13.0435,
+    "diff_s": -0.0165
+  },
+  {
+    "series": "EXP-PI-AUTH-006 0.5B_0shot",
+    "saved_upper_mid_s": 6.024,
+    "true_median_s": 5.723,
+    "diff_s": -0.301
+  },
+  {
+    "series": "EXP-PI-AUTH-006 0.5B_2shot",
+    "saved_upper_mid_s": 6.892,
+    "true_median_s": 6.841,
+    "diff_s": -0.051
+  },
+  {
+    "series": "EXP-PI-AUTH-006 1.5B_0shot",
+    "saved_upper_mid_s": 12.595,
+    "true_median_s": 12.573,
+    "diff_s": -0.022
+  },
+  {
+    "series": "EXP-PI-AUTH-006 1.5B_2shot",
+    "saved_upper_mid_s": 13.022,
+    "true_median_s": 12.9475,
+    "diff_s": -0.0745
+  }
+]

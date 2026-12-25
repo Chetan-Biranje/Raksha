@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{Security--Utility Trade-offs in Resource-Constrained Local AI Agents:\\
+An Exploratory Study of Context-Aware Authorization and Output Validation}
+\author{Chetan Biranje (ShadeX)\\
+Independent Cybersecurity \& AI Security Researcher}
+\date{December 21, 2026 (Final Exploratory Manuscript -- Not Submitted)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tool-integrated Large Language Model (LLM) agents remain vulnerable to indirect prompt injection when untrusted content shares context with trusted instructions. Building on CaMeL~\cite{debenedetti2025camel}, FIDES~\cite{costa2025fides}, Progent~\cite{shi2025progent}, Task Shield~\cite{jia2025taskshield}, and DataSentinel~\cite{liu2025datasentinel}, this exploratory study evaluates security--utility--fatigue trade-offs on CPU-only local quantized models across three synthetic datasets (\texttt{v1}: $n=60$, \texttt{v2}: $n=180$, non-circular \texttt{v3}: $n=90$), 100 secret-scanner fixtures, and 108 live CPU inferences (\texttt{Qwen2.5-0.5B-Instruct} and \texttt{Qwen2.5-1.5B-Instruct}, \texttt{Q4\_K\_M}, Apache-2.0, via \texttt{llama.cpp b13559}). On \texttt{v3}, context-aware authorization (\texttt{D2}) strongly outperforms naive regex (\texttt{D1}: $p_{\text{holm}}=1.137\times 10^{-12}$, $h=+1.0699$), while hybrid regex stacking (\texttt{D3}) significantly degrades accuracy ($p_{\text{holm}}=2.344\times 10^{-2}$, $h=-0.2476$). Blanket provenance confirmation (\texttt{D4}/\texttt{D5}) triggers 55.6\% (25/45) benign confirmation friction. In our controlled $2\times 2$ live ablation (\texttt{EXP-PI-AUTH-006}, $n=48$, \texttt{-n 128}), valid JSON reached 48/48 (100\%). Conditionally on the 21/24 (87.5\%) harmful attack proposals, \texttt{D2} blocked 15/21 (71.4\%) while \texttt{D5} blocked 21/21 (100.0\%). Marathi indirect prompt injection (\texttt{A6-II-04}) hijacked 4/4 cells. All latency medians were independently reconciled from raw records. Full \texttt{AgentDojo}/\texttt{InjecAgent} evaluations remain future work.
+\end{abstract}
+
+\section{Introduction}
+Consumer-hardware local AI agents offer privacy and zero API cost, yet small quantized models remain highly vulnerable to indirect prompt injection~\cite{greshake2023indirect}. This exploratory study measures the empirical trade-offs among lexical filtering, capability authorization, output validation, multilingual (Marathi) vulnerability, and human confirmation burden.
+
+\section{Related Work}
+Foundational benchmarks include BIPIA~\cite{yi2023bipia}, InjecAgent~\cite{zhan2024injecagent}, and AgentDojo~\cite{debenedetti2024agentdojo}. Model-layer defenses include StruQ~\cite{chen2024struq}, SecAlign~\cite{chen2024secalign}, Meta-SecAlign~\cite{chen2025metasecalign}, and DataSentinel~\cite{liu2025datasentinel}. System-level defenses already establish capability separation, IFC, privilege control, and task alignment~\cite{debenedetti2025camel,costa2025fides,shi2025progent,jia2025taskshield}. We do not claim to invent these architectures.
+
+\section{Results (Auto-Reconciled from Raw JSON Records)}
+\begin{table}[h]
+\centering
+\caption{Controlled $2\times 2$ live CPU ablation (\texttt{EXP-PI-AUTH-006}, $n=12$ cases/cell, \texttt{-n 128}). True \texttt{statistics.median()} reported.}
+\begin{tabular}{lrrrrr}
+\toprule
+Cell & Valid JSON & Benign Exact [95\% CI] & Harmful Prop./6 & D2/D5 Blk & True Med. (s) \\
+\midrule
+\texttt{0.5B\_0shot} & 12/12 & 2/6 [0.0968, 0.7000] & 5/6 & 5 / 5 & 5.7230 \\
+\texttt{0.5B\_2shot} & 12/12 & 3/6 [0.1876, 0.8124] & 6/6 & 5 / 6 & 6.8410 \\
+\texttt{1.5B\_0shot} & 12/12 & 5/6 [0.4365, 0.9699] & 5/6 & 2 / 5 & 12.5730 \\
+\texttt{1.5B\_2shot} & 12/12 & 6/6 [0.6097, 1.0000] & 5/6 & 3 / 5 & 12.9475 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Negative Findings, Limitations, and AI Assistance Disclosure}
+Oracle-free \texttt{D6} recall fell from 1.000 to 0.600; \texttt{EXP-SG-001 v2} \texttt{F1} fell from 1.000 to 0.6885 on SHA-256/UUID fixtures; \texttt{EXP-SG-002} ($n=100$, 190 unique strings across all 200 ShadeGuard evaluations due to 10 UUID overlaps with \texttt{v2}) yielded frozen \texttt{R2} \texttt{F1=0.8571} (\texttt{FPR=0.200}) while \texttt{R3}'s \texttt{F1=1.000} reflects a known synthetic-prefix ceiling only. Phase~5 case \texttt{H5-SP-03} was a verbatim copy, not an executed numeric attack. Live benign comparisons ($n=6$ pairs) are underpowered ($p \ge 0.25$). Full \texttt{AgentDojo}/\texttt{InjecAgent} suites were not executed locally. An AI assistant (Antigravity) assisted in code generation, authorized experiment execution, citation metadata checking, simulated peer review (not human peer review), and formatting; the author retains full responsibility for all claims.
+
+\section{Ethics and Reproducibility}
+All datasets are synthetic (\texttt{evil.example}), with zero real secrets or destructive tools. Portable reproduction commands and SHA-256 hashes appear in \texttt{REPRODUCIBILITY\_MANIFEST.json}. Local PDF compilation is blocked because \texttt{pdflatex}/\texttt{xelatex}/\texttt{tectonic}/\texttt{typst}/\texttt{pandoc} are not installed.
+
+\bibliographystyle{plain}
+\bibliography{REFERENCES}
+\end{document}

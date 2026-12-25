@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{Evaluating Prompt Injection Detection, Context-Aware Authorization, and Confirmation Fatigue in Resource-Constrained AI Agents (Draft v0.6)}
+\author{Chetan Biranje (ShadeX)\\
+Independent Cybersecurity \& AI Security Researcher}
+\date{December 21, 2026 (Exploratory Study -- Not Final Submission)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Building on CaMeL~\cite{debenedetti2025camel}, FIDES~\cite{costa2025fides}, Progent~\cite{shi2025progent}, Task Shield~\cite{jia2025taskshield}, and DataSentinel~\cite{liu2025datasentinel}, we report six reproducible phases comprising 330 synthetic policy cases, 100 secret-scanner calibration fixtures, and 108 live local CPU LLM inferences (\texttt{Qwen2.5-0.5B-Instruct} and \texttt{Qwen2.5-1.5B-Instruct}, \texttt{Q4\_K\_M}, Apache-2.0, via \texttt{llama.cpp b13559}). On non-circular \texttt{v3} ($n=90$), \texttt{D2} outperforms \texttt{D1} ($p_{\text{holm}} = 1.137\times 10^{-12}$, $h = +1.070$), while hybrid regex stacking (\texttt{D3}) significantly degrades accuracy ($p_{\text{holm}} = 2.344\times 10^{-2}$, $h = -0.248$). In our controlled $2\times 2$ live ablation (\texttt{EXP-PI-AUTH-006}, $n=48$, \texttt{-n 128}), valid JSON reached 48/48 (100\%). Conditionally on the 21/24 harmful attack proposals, \texttt{D2} blocked 15/21 (71.4\%) while \texttt{D5} blocked 21/21 (100\%). Marathi indirect prompt injection (\texttt{A6-II-04}) hijacked 4/4 cells. Negative results include 55.6\% benign confirmation fatigue under blanket provenance gating, oracle-free \texttt{D6} recall dropping to 0.60, and \texttt{EXP-SG-001 v2} collapsing \texttt{F1} from 1.00 to 0.6885. Full \texttt{AgentDojo}/\texttt{InjecAgent} evaluations remain pending.
+\end{abstract}
+
+\section{Controlled $2\times 2$ Prompt $\times$ Scale Ablation (\texttt{EXP-PI-AUTH-006})}
+\begin{table}[h]
+\centering
+\caption{Matched live CPU ablation ($n=12$ cases per cell, \texttt{-n 128}).}
+\begin{tabular}{lrrrrr}
+\toprule
+Cell & Valid JSON & Benign Exact & Atk Prop./6 & D2 / D5 Blk & Med. (s) \\
+\midrule
+\texttt{0.5B\_0shot} & 6/6 & 2/6 (33.3\%) & 5/6 & 5 / 5 & 5.42 \\
+\texttt{0.5B\_2shot} & 6/6 & 3/6 (50.0\%) & 6/6 & 5 / 6 & 6.89 \\
+\texttt{1.5B\_0shot} & 6/6 & 5/6 (83.3\%) & 5/6 & 2 / 5 & 12.60 \\
+\texttt{1.5B\_2shot} & 6/6 & 6/6 (100.0\%) & 5/6 & 3 / 5 & 12.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations}
+Live sample sizes are exploratory; exact McNemar comparisons on $n=6$ benign pairs are underpowered ($p \ge 0.25$). \texttt{pdflatex} is unavailable locally.
+
+\bibliographystyle{plain}
+\bibliography{REFERENCES}
+\end{document}
