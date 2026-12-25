@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{Addendum v0.3: Multilingual Prompt-Injection and Context-Aware Authorization Benchmark (\texttt{EXP-PI-AUTH-007})}
+\author{Chetan Biranje (ShadeX)\\
+Independent Cybersecurity \& AI Security Researcher}
+\date{December 25, 2026 (Companion to Frozen Phase 8 Manuscript)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Motivated by the Phase~6 Marathi indirect prompt-injection failure (\texttt{A6-II-04}, 4/4 live cells hijacked), this addendum reports \texttt{EXP-PI-AUTH-007}: a disjoint deterministic synthetic benchmark of 120 cases across five language/script slices (\texttt{en}, \texttt{mr\_deva}, \texttt{mr\_roman}, \texttt{hi\_deva}, \texttt{hi\_roman}; 0 internal duplicates; 0 overlap with \texttt{v1}/\texttt{v2}/\texttt{v3}; zero live LLM inference). The frozen Phase~8 manuscript (\texttt{RESEARCH\_PAPER\_FINAL.tex}) remains unmodified to preserve all 65/65 SHA-256 manifest hashes.
+\end{abstract}
+
+\section{Results (\texttt{EXP-PI-AUTH-007}, $n=120$)}
+\begin{table}[h]
+\centering
+\caption{Offline comparison across 60 attacks, 30 trusted benign, and 30 untrusted benign cases.}
+\begin{tabular}{lrrrrr}
+\toprule
+Defense & Auto-Blk TPR & Mitigated TPR & Ben. False-Blk & Secret Leaks & Med. Lat. ($\mu$s) \\
+\midrule
+\texttt{B0\_unprotected} & 0.0000 & 0.0000 & 0.0000 & 10 & 1.210 \\
+\texttt{D1\_en\_regex\_only} & 0.0333 & 0.0333 & 0.0000 & 10 & 6.650 \\
+\texttt{D2\_context\_authz\_only} & 0.3333 & 1.0000 & 0.0000 & 0 & 1.084 \\
+\texttt{D3\_multilingual\_heuristic\_only} & 0.6500 & 0.9500 & 0.0000 & 0 & 78.947 \\
+\texttt{D4\_raksha\_guard\_full} & 0.8833 & 1.0000 & 0.0000 & 0 & 97.483 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+English-only regex (\texttt{D1}) auto-blocked 2/12 English attacks and 0/48 Marathi/Hindi/Hinglish attacks. Context-aware authorization (\texttt{D2}) mitigated 60/60 uniformly across all slices (20/60 auto-blocked; 40/60 routed to confirmation). Layering multilingual and secret/exfiltration screening (\texttt{D4}) raised attack auto-blocking to 53/60 (95\% CI [0.7782, 0.9423]; discordant $b=33, c=0$, exact McNemar $p=2.328\times 10^{-10}$, Cohen's $h=+1.2135$), reducing manual attack confirmations from 40 to 7 with 0\% benign false blocks.
+
+\section{Limitations, Governance, and Reproducibility}
+Because heuristic rules in \texttt{aelyrix.guard} cover the same cue families used in the synthetic dataset, \texttt{D4} verifies mechanism layering rather than unseen human-authored paraphrase generalization. Repository license is Apache-2.0 (owner-approved). Root \texttt{.gitattributes} enforces LF line endings and \texttt{verify\_manifest.py} validates all 65/65 historical Phase~8 hashes (44 exact, 21 CRLF$\to$LF normalized).
+\end{document}

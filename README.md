@@ -1,12 +1,16 @@
 # Raksha AI / Aelyrix
 
-Raksha AI is an **offline-first safety, context-aware authorization, and multilingual threat guard** designed to sit in front of *any* LLM or agent runtime (local or cloud). **Aelyrix** is the accompanying experimental local inference runtime (deterministic seeded Python reference model + lossless UTF-8 byte tokenizer). The production native engine and trained checkpoint remain pending.
+Raksha AI is an **independent AI security & local runtime research project** focused on reproducible, offline, low-resource experiments—not competing to build a frontier general-purpose chatbot. It combines:
 
-## Why Raksha AI instead of another chatbot?
+- **Security & authorization research (`research/prompt-injection-authorization/`):** Context-aware authorization, output validation, confirmation-fatigue trade-offs, and multilingual (English, Marathi, Hindi, Hinglish) prompt-injection benchmarking.
+- **Model-agnostic authorization guard (`raksha-guard`):** Pure Python 3.11+ stdlib layer enforcing hard tool/provenance boundaries, secret redaction, and advisory multilingual screening.
+- **Aelyrix reference runtime (`src/aelyrix/`):** Deterministic seeded scalar model, lossless UTF-8 byte tokenizer, SHA-256 checkpoint verification, and loopback `127.0.0.1` HTTP API.
 
-- **Model-agnostic authorization gate (`raksha-guard`):** Blocks unauthorized tool calls, untrusted high-impact actions, and secret exfiltration before any agent executes them.
-- **Offline multilingual guard (English, Marathi, Hindi, Hinglish):** Screens prompts, emails, and model outputs for prompt-injection overrides, OTP/KYC scam cues, Unicode spoofing, and Base64 obfuscation with zero network calls and zero third-party runtime dependencies.
-- **Low-resource & auditable:** Pure Python 3.11+ stdlib (`127.0.0.1` loopback, bearer auth, SHA-256 checkpoint verification, mandatory human approval).
+## Research highlights
+
+- **Frozen Phase 8 manuscript:** [RESEARCH_PAPER_FINAL.md](research/prompt-injection-authorization/RESEARCH_PAPER_FINAL.md) (`.tex` + `REFERENCES.bib` preserved byte-identical for `65/65` manifest verification)
+- **Addendum v0.3 (Multilingual `EXP-PI-AUTH-007`, `n=120`):** [RESEARCH_PAPER_ADDENDUM_V03.md](research/prompt-injection-authorization/RESEARCH_PAPER_ADDENDUM_V03.md) | [EXP_PI_AUTH_007_REPORT.md](research/prompt-injection-authorization/EXP_PI_AUTH_007_REPORT.md) (`en`, `mr_deva`, `mr_roman`, `hi_deva`, `hi_roman`)
+- **Cross-OS manifest verification:** `python research/prompt-injection-authorization/verify_manifest.py`
 
 ## Quickstart: Raksha Guard (offline CLI & demo)
 
