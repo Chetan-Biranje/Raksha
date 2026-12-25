@@ -5,4 +5,5 @@ type: software
 authors:
   - family-names: "Biranje"
     given-names: "Chetan"
+license: "Apache-2.0"
 repository-code: "https://github.com/Chetan-Biranje/Raksha-AI-private"
