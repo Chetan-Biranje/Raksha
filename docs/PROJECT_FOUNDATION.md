@@ -23,16 +23,17 @@ Recover authorized source from local backups; verify tokenizer, training checkpo
 - [x] Document scope and next milestone
 - [x] Audit source, dependencies and existing documentation
 - [x] Verify security and contribution policies
-- [ ] Record owner-approved license and branch rules
+- [x] Record owner-approved license and branch rules
 - [ ] Review milestone acceptance criteria and test evidence
 
 ## Audit snapshot (2026-12-25)
 
 - **Main branch (`ff65717`)**: Foundation docs only; no third-party runtime dependencies or secrets detected.
-- **Policies**: `SECURITY.md`, `CONTRIBUTING.md`, `CITATION.cff`, and `.github/ISSUE_TEMPLATE/config.yml` reviewed. Private vulnerability reporting is not enabled (HTTP 404), though `.github/ISSUE_TEMPLATE/config.yml` directs contributors back to `SECURITY.md` when unavailable.
-- **Repository governance**: No root `LICENSE` file (`license: null`); `main` branch protection is not configured (HTTP 404) and no rulesets exist.
+- **License**: Root `LICENSE` added with canonical **Apache-2.0** text (owner-approved on 2026-12-25); `CITATION.cff` updated to `license: "Apache-2.0"`.
+- **Policies**: `SECURITY.md`, `CONTRIBUTING.md`, `CITATION.cff`, and `.github/ISSUE_TEMPLATE/config.yml` reviewed. Private vulnerability reporting API returned HTTP 404 (not available/enabled on this private repo); `.github/ISSUE_TEMPLATE/config.yml` directs contributors back to `SECURITY.md` when unavailable.
+- **Branch protection**: Enabled on `main` requiring status check `hygiene` (strict), disabling force pushes and branch deletions (`enforce_admins: false`, no rulesets).
 - **CI / Dependabot**: `.github/dependabot.yml` targeted `github-actions` without any workflow files on `main`, causing `dependency_file_not_found` failures on 2026-12-24. Added `.github/workflows/repo-checks.yml` (separate from PR #4's `.github/workflows/ci.yml` to avoid conflicts).
 - **Open draft PRs audited**:
   - PR #3 (`research/tapline-model-evaluation-2026-12-02`): Docs only (1 file, +27).
   - PR #4 (`feat/aelyrix-baseline-runtime`): 18/18 unit, boundary, and local HTTP tests passed on Python 3.12; 0 secret hits; zero runtime dependencies.
-  - PR #6 (`research/prompt-injection-authorization`): Reproducible synthetic benchmark scripts and stats confirmed; 65/65 `REPRODUCIBILITY_MANIFEST.json` entries verified (44 exact, 21 CRLF→LF normalized); 0 secret hits. Draft only — do not auto-merge.
+  - PR #6 (`research/prompt-injection-authorization`): Reproducible synthetic benchmark scripts and stats confirmed; 65/65 `REPRODUCIBILITY_MANIFEST.json` entries verified (44 exact, 21 CRLF→LF normalized); 0 secret hits.
