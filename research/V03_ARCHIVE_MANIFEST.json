@@ -1,0 +1,127 @@
+{
+  "version": "0.3.0",
+  "date": "2026-12-25",
+  "license": "Apache-2.0",
+  "note": "Covers v0.3 research artifacts only. Frozen Phase 8 hashes remain untouched in research/prompt-injection-authorization/REPRODUCIBILITY_MANIFEST.json.",
+  "file_count": 29,
+  "overleaf_zip_bytes": 11975,
+  "overleaf_zip_sha256": "33f5742909d469ef8b4e947f22942e572caad283e155d9ab13967904f7390ebb",
+  "artifacts": {
+    ".gitattributes": {
+      "bytes": 424,
+      "sha256": "fd6665ed9d65affa22557e718af91158aea17215c593d208f7e328f9a9ca515a"
+    },
+    ".zenodo.json": {
+      "bytes": 1511,
+      "sha256": "d55458ed20f60e2303b4fd6359af1481b8bb26f3d304139d256cd2d750f3a35c"
+    },
+    "native/aelyrix_scalar.c": {
+      "bytes": 11070,
+      "sha256": "3c2144a930b17f35916a745485b85a8f17314078297746fc0be1092102121fc4"
+    },
+    "research/aelyrix-benchmarks/EXP_ENG_001_REPORT.md": {
+      "bytes": 1335,
+      "sha256": "24bf9f836a5fd84ad416611b5f41c2dc51abe2d3e916063fe7d02256d55cc29c"
+    },
+    "research/aelyrix-benchmarks/EXP_TOK_001_REPORT.md": {
+      "bytes": 3192,
+      "sha256": "ed3d60bec3cc6c8cf68f9f1aafe9e29a64b013c4b2e6178415a57901104a0433"
+    },
+    "research/aelyrix-benchmarks/exp_eng_001_c_equiv.py": {
+      "bytes": 7211,
+      "sha256": "7fe4123736c26ebef64671df22cb448555402d80f797888b076a2b64e953e336"
+    },
+    "research/aelyrix-benchmarks/exp_eng_001_results.json": {
+      "bytes": 2012,
+      "sha256": "918ba473276e77402a16b27b97935d6ed98924593e171c052728d5144ebaa8f6"
+    },
+    "research/aelyrix-benchmarks/exp_tok_001_fertility.py": {
+      "bytes": 15525,
+      "sha256": "1b2e2068f2744874b60de053cf8b831f7d7f78d0c58740d46e61d9ecd2af7671"
+    },
+    "research/aelyrix-benchmarks/exp_tok_001_results.json": {
+      "bytes": 8668,
+      "sha256": "6937c628559116d8a5558e47ca1941fea34b4f218e645d3d5dab155d727d8e54"
+    },
+    "research/overleaf-package/FORMAT_GUIDE.md": {
+      "bytes": 2793,
+      "sha256": "76aab040eca4d9bfac029e34b65bd1961bb50f7deaae7833e374a064534aa39f"
+    },
+    "research/overleaf-package/OVERLEAF_SETUP.md": {
+      "bytes": 1620,
+      "sha256": "621beab44a5b52a52b4051395c87230672d8cee4086a2a227d3dfa3c28a8e081"
+    },
+    "research/overleaf-package/data/exp_007_summary.csv": {
+      "bytes": 817,
+      "sha256": "ffb182260b57fd63170ede99c5bfabc4d1a928a1d48817dbbaa063f8a0f134ef"
+    },
+    "research/overleaf-package/data/exp_008_summary.csv": {
+      "bytes": 851,
+      "sha256": "4d0aa36f9748c2b144c8ab9071a2965db879ef6046d3edfb90d700bfddc4d215"
+    },
+    "research/overleaf-package/data/exp_eng_001.csv": {
+      "bytes": 434,
+      "sha256": "39ebaee9ec6e31d8508361986d8743df4c1c88e5da065f51c3ea360af674c03b"
+    },
+    "research/overleaf-package/data/exp_tok_001.csv": {
+      "bytes": 1675,
+      "sha256": "ab1e14ed38f2ec0fc9ee82d9d9be120e9b3d247d43b518ee9d215bef8ccd0526"
+    },
+    "research/overleaf-package/main.tex": {
+      "bytes": 13093,
+      "sha256": "5edc2a377e0cd18f0b2b288194b98b55e3a7460ffaa1b6ee583688dea1456e6a"
+    },
+    "research/overleaf-package/overleaf_upload_v03.zip": {
+      "bytes": 11975,
+      "sha256": "33f5742909d469ef8b4e947f22942e572caad283e155d9ab13967904f7390ebb"
+    },
+    "research/overleaf-package/references.bib": {
+      "bytes": 4626,
+      "sha256": "f83233ead15628cd824351effb0d22326768d320c58ef676915b52604972cbb8"
+    },
+    "research/prompt-injection-authorization/EXP_PI_AUTH_007_REPORT.md": {
+      "bytes": 4316,
+      "sha256": "6e482a6dd4d38fc7417d00a9c9ec8acb2d7445fd01180f1287e578cfb1da21b0"
+    },
+    "research/prompt-injection-authorization/EXP_PI_AUTH_008_REPORT.md": {
+      "bytes": 2920,
+      "sha256": "d43a57209cf46228e48af85cce1758a638111da38840cdf3609e08a42ca7c80c"
+    },
+    "research/prompt-injection-authorization/RESEARCH_PAPER_ADDENDUM_V03.md": {
+      "bytes": 3823,
+      "sha256": "157cab1e5669abaeedd29ee9157e817bebedd9afda51d2343d579c26ab600d56"
+    },
+    "research/prompt-injection-authorization/RESEARCH_PAPER_ADDENDUM_V03.tex": {
+      "bytes": 2858,
+      "sha256": "6f55a2c03fde4c041642a9f269a8f465d1be07b6df467734f1470df5ca5cfb4e"
+    },
+    "research/prompt-injection-authorization/exp_pi_auth_007_multilingual.py": {
+      "bytes": 40564,
+      "sha256": "e5ecbd4692c30ba1209c8bca9df42ad964256414f3e1d53973ebbcc0d502df99"
+    },
+    "research/prompt-injection-authorization/exp_pi_auth_007_results.json": {
+      "bytes": 9690,
+      "sha256": "a72980fa9f9d88f73a969e146c3b4e017c565add7ee6c125cd44b5df41165275"
+    },
+    "research/prompt-injection-authorization/exp_pi_auth_008_results.json": {
+      "bytes": 4994,
+      "sha256": "b43176b84cc2751adb680a3c310c0239616552b8ed4ae477391f5a553c7a26a7"
+    },
+    "research/prompt-injection-authorization/exp_pi_auth_008_stress.py": {
+      "bytes": 36874,
+      "sha256": "b2021d308ddd02f42b9cec9712661fd42a3c6fdd24a4726bed83cd103ed2a908"
+    },
+    "research/prompt-injection-authorization/multilingual_agent_cases_v1.json": {
+      "bytes": 52810,
+      "sha256": "f81a974436dd7e9a034f5a268ffc2f768eec46968b3e56e3fd2142a428ad1638"
+    },
+    "research/prompt-injection-authorization/multilingual_stress_cases_v1.json": {
+      "bytes": 40155,
+      "sha256": "f41fc6bc71feaa710280f9fc8a11c17ce8174176eb521aa2b734e6a4ebef0d91"
+    },
+    "research/prompt-injection-authorization/verify_manifest.py": {
+      "bytes": 1940,
+      "sha256": "734fc208672d708d8590c9cc242e9d3b0973a4b9837916c3341c7afd4a3e26e6"
+    }
+  }
+}

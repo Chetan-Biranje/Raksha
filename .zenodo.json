@@ -1,0 +1,27 @@
+{
+  "title": "Raksha AI / Aelyrix v0.3: Multilingual Prompt-Injection, Context-Aware Authorization, Indic Tokenization, and C11 Reference Engine Artifacts",
+  "upload_type": "software",
+  "description": "Reproducible, offline, zero-dependency (Python 3.11+ stdlib & C11) research artifact bundle evaluating security-utility-fatigue trade-offs in resource-constrained AI agents, English/Marathi/Hindi/Hinglish prompt injection and hard-negative stress testing (EXP-PI-AUTH-007/008), Indic byte vs BPE tokenization fertility tax (EXP-TOK-001), and portable C11 scalar engine equivalence (EXP-ENG-001). Preserves the frozen Phase 8 manuscript and SHA-256 manifest untouched.",
+  "creators": [
+    {
+      "name": "Biranje, Chetan",
+      "affiliation": "Independent Cybersecurity & AI Security Researcher"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "0.3.0",
+  "keywords": [
+    "prompt injection",
+    "indirect prompt injection",
+    "AI agent security",
+    "context-aware authorization",
+    "multilingual NLP",
+    "Marathi",
+    "Hindi",
+    "Hinglish",
+    "tokenization fertility",
+    "reproducible research",
+    "C11 inference"
+  ],
+  "notes": "AI-assistance disclosure: An AI coding/research assistant (Antigravity) assisted in drafting scripts, running authorized local experiments, verifying metadata, and formatting manuscript templates. The human author retains full responsibility for every factual claim, citation, verification, and release decision. No AI tool is listed as an author."
+}

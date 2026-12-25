@@ -8,9 +8,11 @@ Raksha AI is an **independent AI security & local runtime research project** foc
 
 ## Research highlights
 
-- **Frozen Phase 8 manuscript:** [RESEARCH_PAPER_FINAL.md](research/prompt-injection-authorization/RESEARCH_PAPER_FINAL.md) (`.tex` + `REFERENCES.bib` preserved byte-identical for `65/65` manifest verification)
-- **Addendum v0.3 (Multilingual `EXP-PI-AUTH-007`, `n=120`):** [RESEARCH_PAPER_ADDENDUM_V03.md](research/prompt-injection-authorization/RESEARCH_PAPER_ADDENDUM_V03.md) | [EXP_PI_AUTH_007_REPORT.md](research/prompt-injection-authorization/EXP_PI_AUTH_007_REPORT.md) (`en`, `mr_deva`, `mr_roman`, `hi_deva`, `hi_roman`)
-- **Cross-OS manifest verification:** `python research/prompt-injection-authorization/verify_manifest.py`
+- **Overleaf-ready paper & formats (v0.3):** [main.tex](research/overleaf-package/main.tex) | [overleaf_upload_v03.zip](research/overleaf-package/overleaf_upload_v03.zip) | [OVERLEAF_SETUP.md](research/overleaf-package/OVERLEAF_SETUP.md) | [FORMAT_GUIDE.md](research/overleaf-package/FORMAT_GUIDE.md) (`IEEEtran`, `acmart`, `arXiv`, `LNCS`, `XeLaTeX` Devanagari)
+- **Frozen Phase 8 manuscript:** [RESEARCH_PAPER_FINAL.md](research/prompt-injection-authorization/RESEARCH_PAPER_FINAL.md) (`65/65` hashes preserved via `python research/prompt-injection-authorization/verify_manifest.py`)
+- **Multilingual security benchmarks:** [EXP_PI_AUTH_007_REPORT.md](research/prompt-injection-authorization/EXP_PI_AUTH_007_REPORT.md) (`n=120`) | [EXP_PI_AUTH_008_REPORT.md](research/prompt-injection-authorization/EXP_PI_AUTH_008_REPORT.md) (`n=100` unseen paraphrase & hard-negative stress test)
+- **Aelyrix systems benchmarks:** [EXP_TOK_001_REPORT.md](research/aelyrix-benchmarks/EXP_TOK_001_REPORT.md) (Indic fertility tax) | [EXP_ENG_001_REPORT.md](research/aelyrix-benchmarks/EXP_ENG_001_REPORT.md) (C11 scalar equivalence & speedup, [aelyrix_scalar.c](native/aelyrix_scalar.c))
+- **Archival metadata:** [.zenodo.json](.zenodo.json) | [V03_ARCHIVE_MANIFEST.json](research/V03_ARCHIVE_MANIFEST.json)
 
 ## Quickstart: Raksha Guard (offline CLI & demo)
 

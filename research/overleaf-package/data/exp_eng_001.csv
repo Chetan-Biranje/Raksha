@@ -1,0 +1,7 @@
+config,prompt,seq_len,max_abs_diff,top1_match,python_median_us,c11_median_us,speedup_x
+d16_h2_l1,en_short,19,4.98e-12,True,19329.78,49.51,390.39
+d16_h2_l1,mr_deva,65,4.98e-12,True,74555.13,236.83,314.8
+d16_h2_l1,hi_deva,86,5e-12,True,106578.41,358.17,297.56
+d32_h2_l1,en_short,19,4.87e-12,True,42171.7,176.97,238.3
+d32_h2_l1,mr_deva,65,4.96e-12,True,154302.15,724.29,213.04
+d32_h2_l1,hi_deva,86,4.89e-12,True,209308.24,1013.79,206.46
