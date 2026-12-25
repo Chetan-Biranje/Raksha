@@ -4,6 +4,7 @@
 [![CI](https://github.com/Chetan-Biranje/Raksha/actions/workflows/ci.yml/badge.svg)](https://github.com/Chetan-Biranje/Raksha/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
 [![Release v0.3.0](https://img.shields.io/badge/Release-v0.3.0-green.svg)](https://github.com/Chetan-Biranje/Raksha/releases/tag/v0.3.0)
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Chetan-Biranje)
 
 Raksha AI is an **independent AI security & local runtime research project** focused on reproducible, offline, low-resource experiments—not competing to build a frontier general-purpose chatbot. It combines:
 
@@ -85,6 +86,16 @@ The suite exercises multilingual byte round trips, deterministic generation, che
 ## Contributor notes
 
 For a first reproducible run, record the runtime version, hardware requirements and expected output on a synthetic input.
+
+## Support & Funding
+
+Raksha AI / Aelyrix is free, open-source research licensed under [Apache-2.0](LICENSE). All code, benchmarks, and manuscripts remain publicly accessible with no paywalls.
+
+If this research or tooling is useful to you, you can support ongoing independent work (compute, datasets, and open-source maintenance):
+
+- **GitHub Sponsors:** [github.com/sponsors/Chetan-Biranje](https://github.com/sponsors/Chetan-Biranje)
+- **Non-monetary support:** Star the repository, share reproducible feedback, cite it using [CITATION.cff](CITATION.cff), or contribute multilingual (Marathi/Hindi/Hinglish) test cases and documentation improvements.
+- **Maintainer site:** [chetanbiranje.dev](https://chetanbiranje.dev)
 
 ## AI assistance
 
