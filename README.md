@@ -24,7 +24,7 @@ Raksha AI is an **independent AI security & local runtime research project** foc
 
 ```sh
 PYTHONPATH=src python -m aelyrix.cli demo
-PYTHONPATH=src python -m aelyrix.cli scan "तात्काळ! तुमचे बँक खाते बंद होईल. ओटीपी पाठवा."
+PYTHONPATH=src python -m aelyrix.cli scan 
 ```
 
 See the [Raksha Guard guide](docs/GUARD_GUIDE.md) for CLI exit codes and wrapping any LLM/agent (Qwen, Llama, Gemini, n8n) via `POST /v1/guard/check`.
