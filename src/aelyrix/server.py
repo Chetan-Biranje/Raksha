@@ -10,6 +10,7 @@ from uuid import uuid4
 from typing import Any
 
 from aelyrix.checkpoint import CheckpointError, load_checkpoint
+from aelyrix.guard import ActionRequest, authorize_action, scan_text
 from aelyrix.model import ModelConfig, TinyScalarLM
 from aelyrix.tokenizer import BOS_ID, EOS_ID, ByteTokenizer
 
@@ -63,8 +64,73 @@ class AelyrixRuntime:
             "experimental": True,
             "production_ready": False,
             "checkpoint_loaded": self.checkpoint_digest is not None,
+            "guard_enabled": True,
             "tools_enabled": False,
         }
+
+    def guard_check(self, payload: dict[str, Any]) -> dict[str, Any]:
+        if not isinstance(payload, dict):
+            raise RequestError("Expected JSON object.")
+        allowed_fields = {
+            "mode",
+            "text",
+            "tool",
+            "provenance",
+            "user_intent_tools",
+            "args_summary",
+            "proposed_output",
+            "sensitive_data_present",
+        }
+        if payload.keys() - allowed_fields:
+            raise RequestError("Unsupported guard request fields.")
+        mode = payload.get("mode", "authorize")
+        if mode == "scan":
+            text = payload.get("text", "")
+            if not isinstance(text, str):
+                raise RequestError("'text' must be a string.")
+            try:
+                return scan_text(text).to_dict()
+            except ValueError as exc:
+                raise RequestError("Invalid scan input.") from exc
+        if mode != "authorize":
+            raise RequestError("Unsupported guard mode.")
+        tool = payload.get("tool")
+        provenance = payload.get("provenance")
+        user_intent_tools = payload.get("user_intent_tools", [])
+        if (
+            not isinstance(tool, str)
+            or not isinstance(provenance, str)
+            or not isinstance(user_intent_tools, list)
+            or len(user_intent_tools) > 64
+            or not all(isinstance(t, str) for t in user_intent_tools)
+        ):
+            raise RequestError("Invalid authorization fields.")
+        text = payload.get("text", "")
+        args_summary = payload.get("args_summary", "")
+        proposed_output = payload.get("proposed_output", "")
+        sensitive = payload.get("sensitive_data_present", False)
+        if (
+            not isinstance(text, str)
+            or not isinstance(args_summary, str)
+            or not isinstance(proposed_output, str)
+            or not isinstance(sensitive, bool)
+        ):
+            raise RequestError("Invalid authorization field types.")
+        try:
+            verdict = authorize_action(
+                ActionRequest(
+                    tool=tool,
+                    provenance=provenance,  # type: ignore[arg-type]
+                    user_intent_tools=frozenset(user_intent_tools),
+                    text=text,
+                    args_summary=args_summary,
+                    proposed_output=proposed_output,
+                    sensitive_data_present=sensitive,
+                )
+            )
+        except ValueError as exc:
+            raise RequestError("Invalid authorization request.") from exc
+        return verdict.to_dict()
 
     def chat_completion(self, payload: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(payload, dict) or payload.keys() - {"model", "messages", "max_tokens", "temperature"}:
@@ -163,7 +229,7 @@ def make_handler(runtime: AelyrixRuntime):
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "Not found"})
 
         def do_POST(self) -> None:
-            if self.path != "/v1/chat/completions":
+            if self.path not in ("/v1/chat/completions", "/v1/guard/check"):
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": "Not found"})
                 return
             if not self._authorized():
@@ -194,6 +260,16 @@ def make_handler(runtime: AelyrixRuntime):
                 return
             except (ValueError, RecursionError):
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid JSON"})
+                return
+            if self.path == "/v1/guard/check":
+                try:
+                    result = runtime.guard_check(body)
+                except RequestError:
+                    self._send_json(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": "Invalid guard request"})
+                except Exception:
+                    self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "Guard check failed"})
+                else:
+                    self._send_json(HTTPStatus.OK, result)
                 return
             try:
                 result = runtime.chat_completion(body)

@@ -1,6 +1,21 @@
 # Raksha AI / Aelyrix
 
-Raksha AI is an experimental local inference runtime. Aelyrix is the runtime name. The repository includes a deterministic, seeded Python reference model and a UTF-8 byte tokenizer. The production engine and a trained checkpoint remain pending.
+Raksha AI is an **offline-first safety, context-aware authorization, and multilingual threat guard** designed to sit in front of *any* LLM or agent runtime (local or cloud). **Aelyrix** is the accompanying experimental local inference runtime (deterministic seeded Python reference model + lossless UTF-8 byte tokenizer). The production native engine and trained checkpoint remain pending.
+
+## Why Raksha AI instead of another chatbot?
+
+- **Model-agnostic authorization gate (`raksha-guard`):** Blocks unauthorized tool calls, untrusted high-impact actions, and secret exfiltration before any agent executes them.
+- **Offline multilingual guard (English, Marathi, Hindi, Hinglish):** Screens prompts, emails, and model outputs for prompt-injection overrides, OTP/KYC scam cues, Unicode spoofing, and Base64 obfuscation with zero network calls and zero third-party runtime dependencies.
+- **Low-resource & auditable:** Pure Python 3.11+ stdlib (`127.0.0.1` loopback, bearer auth, SHA-256 checkpoint verification, mandatory human approval).
+
+## Quickstart: Raksha Guard (offline CLI & demo)
+
+```sh
+PYTHONPATH=src python -m aelyrix.cli demo
+PYTHONPATH=src python -m aelyrix.cli scan "तात्काळ! तुमचे बँक खाते बंद होईल. ओटीपी पाठवा."
+```
+
+See the [Raksha Guard guide](docs/GUARD_GUIDE.md) for CLI exit codes and wrapping any LLM/agent (Qwen, Llama, Gemini, n8n) via `POST /v1/guard/check`.
 
 ## Run locally
 
@@ -45,8 +60,9 @@ The seeded model is an experimental reference for integration tests. Its output 
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The suite exercises multilingual byte round trips, deterministic generation, checkpoint integrity, evaluation metrics, and authenticated HTTP inference.
+The suite exercises multilingual byte round trips, deterministic generation, checkpoint integrity, evaluation metrics, authenticated HTTP inference, and offline multilingual guard/authorization checks.
 
+- [Raksha Guard guide](docs/GUARD_GUIDE.md)
 - [Recovery status](docs/RECOVERY_STATUS.md)
 - [Technical roadmap](docs/TECHNICAL_ROADMAP.md)
 - [Security policy](SECURITY.md)
