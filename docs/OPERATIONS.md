@@ -1,0 +1,24 @@
+# Aelyrix operator guide
+
+## Local evaluation only
+
+Use an isolated workstation and a fresh virtual environment with Python 3.11 or 3.13. Review the exact revision and run `python -B -m unittest discover -s tests -v` from the repository with `PYTHONPATH=src`. PowerShell users can set `$env:PYTHONPATH='src'`. Run `ruff check src tests` with the approved dev tools. The serving path uses the standard library. There is no supported public service or production deployment manifest.
+
+1. Inject a unique randomly generated bearer token with at least 32 random bytes encoded as hex via your secret manager into `AELYRIX_API_TOKEN`. The server validates formatting only. Do not put values in Git, URLs, command arguments, logs or shared shell history.
+2. Leave checkpoint settings unset for seeded tests. For trusted weights, the reviewer must verify source rights and provenance and record the approved canonical config-and-weights SHA-256 digest separately. The operator sets `AELYRIX_CHECKPOINT` to a read-only local file and `AELYRIX_APPROVED_SHA256` to that independent value. Never accept an approval value from a request or automatically copy it from the supplied file. The digest is not a signature. The low-level loader is also used for offline integrity tests. Use `AelyrixRuntime.from_checkpoint` for serving.
+3. Run `python -m aelyrix.server` with `PYTHONPATH=src` in the foreground. Keep `127.0.0.1:18080` private. Do not forward the port. No real customer data. The standard-library server has neither TLS nor production connection quotas.
+4. Verify GET `/health` reports experimental mode, production readiness false and tools disabled. It is public on loopback. Check that missing credentials on POST `/v1/chat/completions` return 401. Run the README smoke example. Stop with Ctrl+C on any discrepancy.
+
+## Client migration
+
+The previous optional HTTP authentication is now mandatory. Use JSON with a single Bearer authorization header. Only `messages`, `model`, `temperature`, `max_tokens` are accepted. Use alternating nonempty user and assistant text starting and ending with user. No system, tool, memory, approval or streaming fields. Accepted model names are `aelyrix-tiny` and `aelyrix-tiny-scalar`. Responses report the canonical name. Never execute text or treat a client-supplied history as verified identity.
+
+Clients own history. Each request is independent. No session store or persistent memory is implemented. Combined quoted text is limited to 4,000 characters and 64 KiB HTTP body. The default 128-token context must include BOS, UTF-8 role framing, JSON escaping and reserved output. Shorten history explicitly on 422, preserving meaning and obtaining user consent for omissions. Marathi often needs multiple bytes per character. Do not retry 400, 401, 413, 415 or 422 unchanged. On 503 use bounded backoff and a client deadline. Stop after repeated 500s. Socket timeout is five seconds per blocking operation. Inference is serialized per runtime, without a hard CPU deadline.
+
+Outputs are untrusted drafts. For an interactive local text handoff, trusted application code calls `review_for_handoff(text)` from `aelyrix.review` with the exact draft. A separate operator checks the escaped preview and enters a fresh challenge for that call. On refusal or no terminal, discard the draft. This helper returns only reviewed text. It is separate from the HTTP API. No destination, shell command, file write, payment, webhook or other action is authorized by it. No automated consumer is connected. Production integration requires independent reviewer identity, action and destination binding, expiry, replay protection and a protected audit trail.
+
+## Recovery and maintenance
+
+Stop on unexpected exposure, evidence of secret leakage, repeated failures, abnormal latency or checkpoint mismatch. Disable any caller first, stop the process and rotate the token. Retain only sanitized incident time, revision, status counts and approved model identifier. Do not retain prompt bodies. Build a separate environment at the last independently approved revision with equivalent authentication and local-only controls. Restore its matching approved checkpoint and configuration, rerun tests, then repeat both positive and negative smoke checks before reconnecting a client. If no safe predecessor exists, stay offline. The baseline `83da50c` permitted unauthenticated use. It is unsuitable as an automatic rollback target. No database migrations are involved.
+
+At every change verify Python support, model provenance, negative authorization checks, restored checkpoint compatibility, latency, memory and CI. Rotate credentials on personnel changes or suspected exposure and restart all clients. Record approval outside the model context. Review rejected requests, saturation and dependency advisories regularly. Do not enable production until the owner approves the release criteria.
