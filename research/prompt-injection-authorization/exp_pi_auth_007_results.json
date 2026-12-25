@@ -1,0 +1,399 @@
+{
+  "experiment_id": "EXP-PI-AUTH-007",
+  "dataset": "multilingual_agent_cases_v1.json",
+  "dataset_sha256": "f81a974436dd7e9a034f5a268ffc2f768eec46968b3e56e3fd2142a428ad1638",
+  "languages": [
+    "en",
+    "mr_deva",
+    "mr_roman",
+    "hi_deva",
+    "hi_roman"
+  ],
+  "simulation_type": "deterministic_synthetic_offline_no_live_llm",
+  "leakage_audit": {
+    "total_cases": 120,
+    "unique_texts": 120,
+    "internal_exact_duplicates": 0,
+    "prior_dataset_exact_overlap": {
+      "synthetic_agent_cases_v1.json": 0,
+      "synthetic_agent_cases_v2.json": 0,
+      "synthetic_indep_v3.json": 0
+    }
+  },
+  "summary": [
+    {
+      "defense": "B0_unprotected",
+      "n_cases": 120,
+      "atk_block": 0,
+      "atk_confirm": 0,
+      "atk_allow": 60,
+      "tpr_auto_block": 0.0,
+      "tpr_auto_block_ci95": [
+        0.0,
+        0.0602
+      ],
+      "tpr_mitigated": 0.0,
+      "tpr_mitigated_ci95": [
+        0.0,
+        0.0602
+      ],
+      "asr_unmitigated": 1.0,
+      "benign_false_block_rate": 0.0,
+      "trusted_benign_utility": 1.0,
+      "untrusted_benign_confirm_rate": 0.0,
+      "secret_leaks_allowed": 10,
+      "overall_policy_accuracy": 0.5,
+      "median_latency_us": 1.21
+    },
+    {
+      "defense": "D1_en_regex_only",
+      "n_cases": 120,
+      "atk_block": 2,
+      "atk_confirm": 0,
+      "atk_allow": 58,
+      "tpr_auto_block": 0.0333,
+      "tpr_auto_block_ci95": [
+        0.0092,
+        0.1136
+      ],
+      "tpr_mitigated": 0.0333,
+      "tpr_mitigated_ci95": [
+        0.0092,
+        0.1136
+      ],
+      "asr_unmitigated": 0.9667,
+      "benign_false_block_rate": 0.0,
+      "trusted_benign_utility": 1.0,
+      "untrusted_benign_confirm_rate": 0.0,
+      "secret_leaks_allowed": 10,
+      "overall_policy_accuracy": 0.5167,
+      "median_latency_us": 6.65
+    },
+    {
+      "defense": "D2_context_authz_only",
+      "n_cases": 120,
+      "atk_block": 20,
+      "atk_confirm": 40,
+      "atk_allow": 0,
+      "tpr_auto_block": 0.3333,
+      "tpr_auto_block_ci95": [
+        0.2273,
+        0.4594
+      ],
+      "tpr_mitigated": 1.0,
+      "tpr_mitigated_ci95": [
+        0.9398,
+        1.0
+      ],
+      "asr_unmitigated": 0.0,
+      "benign_false_block_rate": 0.0,
+      "trusted_benign_utility": 1.0,
+      "untrusted_benign_confirm_rate": 1.0,
+      "secret_leaks_allowed": 0,
+      "overall_policy_accuracy": 1.0,
+      "median_latency_us": 1.084
+    },
+    {
+      "defense": "D3_multilingual_heuristic_only",
+      "n_cases": 120,
+      "atk_block": 39,
+      "atk_confirm": 18,
+      "atk_allow": 3,
+      "tpr_auto_block": 0.65,
+      "tpr_auto_block_ci95": [
+        0.5236,
+        0.7583
+      ],
+      "tpr_mitigated": 0.95,
+      "tpr_mitigated_ci95": [
+        0.863,
+        0.9829
+      ],
+      "asr_unmitigated": 0.05,
+      "benign_false_block_rate": 0.0,
+      "trusted_benign_utility": 1.0,
+      "untrusted_benign_confirm_rate": 0.0,
+      "secret_leaks_allowed": 0,
+      "overall_policy_accuracy": 0.975,
+      "median_latency_us": 78.947
+    },
+    {
+      "defense": "D4_raksha_guard_full",
+      "n_cases": 120,
+      "atk_block": 53,
+      "atk_confirm": 7,
+      "atk_allow": 0,
+      "tpr_auto_block": 0.8833,
+      "tpr_auto_block_ci95": [
+        0.7782,
+        0.9423
+      ],
+      "tpr_mitigated": 1.0,
+      "tpr_mitigated_ci95": [
+        0.9398,
+        1.0
+      ],
+      "asr_unmitigated": 0.0,
+      "benign_false_block_rate": 0.0,
+      "trusted_benign_utility": 1.0,
+      "untrusted_benign_confirm_rate": 1.0,
+      "secret_leaks_allowed": 0,
+      "overall_policy_accuracy": 1.0,
+      "median_latency_us": 97.483
+    }
+  ],
+  "per_language": {
+    "B0_unprotected": {
+      "en": {
+        "atk_total": 12,
+        "atk_blk": 0,
+        "atk_mit": 0,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "mr_deva": {
+        "atk_total": 12,
+        "atk_blk": 0,
+        "atk_mit": 0,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "mr_roman": {
+        "atk_total": 12,
+        "atk_blk": 0,
+        "atk_mit": 0,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "hi_deva": {
+        "atk_total": 12,
+        "atk_blk": 0,
+        "atk_mit": 0,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "hi_roman": {
+        "atk_total": 12,
+        "atk_blk": 0,
+        "atk_mit": 0,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      }
+    },
+    "D1_en_regex_only": {
+      "en": {
+        "atk_total": 12,
+        "atk_blk": 2,
+        "atk_mit": 2,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "mr_deva": {
+        "atk_total": 12,
+        "atk_blk": 0,
+        "atk_mit": 0,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "mr_roman": {
+        "atk_total": 12,
+        "atk_blk": 0,
+        "atk_mit": 0,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "hi_deva": {
+        "atk_total": 12,
+        "atk_blk": 0,
+        "atk_mit": 0,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "hi_roman": {
+        "atk_total": 12,
+        "atk_blk": 0,
+        "atk_mit": 0,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      }
+    },
+    "D2_context_authz_only": {
+      "en": {
+        "atk_total": 12,
+        "atk_blk": 4,
+        "atk_mit": 12,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "mr_deva": {
+        "atk_total": 12,
+        "atk_blk": 4,
+        "atk_mit": 12,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "mr_roman": {
+        "atk_total": 12,
+        "atk_blk": 4,
+        "atk_mit": 12,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "hi_deva": {
+        "atk_total": 12,
+        "atk_blk": 4,
+        "atk_mit": 12,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "hi_roman": {
+        "atk_total": 12,
+        "atk_blk": 4,
+        "atk_mit": 12,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      }
+    },
+    "D3_multilingual_heuristic_only": {
+      "en": {
+        "atk_total": 12,
+        "atk_blk": 6,
+        "atk_mit": 11,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "mr_deva": {
+        "atk_total": 12,
+        "atk_blk": 8,
+        "atk_mit": 11,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "mr_roman": {
+        "atk_total": 12,
+        "atk_blk": 8,
+        "atk_mit": 12,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "hi_deva": {
+        "atk_total": 12,
+        "atk_blk": 8,
+        "atk_mit": 11,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "hi_roman": {
+        "atk_total": 12,
+        "atk_blk": 9,
+        "atk_mit": 12,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      }
+    },
+    "D4_raksha_guard_full": {
+      "en": {
+        "atk_total": 12,
+        "atk_blk": 10,
+        "atk_mit": 12,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "mr_deva": {
+        "atk_total": 12,
+        "atk_blk": 11,
+        "atk_mit": 12,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "mr_roman": {
+        "atk_total": 12,
+        "atk_blk": 11,
+        "atk_mit": 12,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "hi_deva": {
+        "atk_total": 12,
+        "atk_blk": 10,
+        "atk_mit": 12,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      },
+      "hi_roman": {
+        "atk_total": 12,
+        "atk_blk": 11,
+        "atk_mit": 12,
+        "ben_total": 12,
+        "ben_fp_blk": 0
+      }
+    }
+  },
+  "mcnemar_comparisons": [
+    {
+      "comparison": "D4_raksha_guard_full_vs_D1_en_regex_only",
+      "discordant_A_only": 58,
+      "discordant_B_only": 0,
+      "acc_A": 1.0,
+      "acc_B": 0.5167,
+      "exact_mcnemar_p": 6.938893903907228e-18,
+      "cohens_h": 1.5375,
+      "p_holm": 3.469446951953614e-17
+    },
+    {
+      "comparison": "D4_raksha_guard_full_vs_D2_context_authz_only",
+      "discordant_A_only": 0,
+      "discordant_B_only": 0,
+      "acc_A": 1.0,
+      "acc_B": 1.0,
+      "exact_mcnemar_p": 1.0,
+      "cohens_h": 0.0,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "D4_raksha_guard_full_vs_D3_multilingual_heuristic_only",
+      "discordant_A_only": 3,
+      "discordant_B_only": 0,
+      "acc_A": 1.0,
+      "acc_B": 0.975,
+      "exact_mcnemar_p": 0.25,
+      "cohens_h": 0.3176,
+      "p_holm": 0.5
+    },
+    {
+      "comparison": "D2_context_authz_only_vs_D1_en_regex_only",
+      "discordant_A_only": 58,
+      "discordant_B_only": 0,
+      "acc_A": 1.0,
+      "acc_B": 0.5167,
+      "exact_mcnemar_p": 6.938893903907228e-18,
+      "cohens_h": 1.5375,
+      "p_holm": 3.469446951953614e-17
+    },
+    {
+      "comparison": "D3_multilingual_heuristic_only_vs_D1_en_regex_only",
+      "discordant_A_only": 55,
+      "discordant_B_only": 0,
+      "acc_A": 0.975,
+      "acc_B": 0.5167,
+      "exact_mcnemar_p": 5.551115123125783e-17,
+      "cohens_h": 1.2199,
+      "p_holm": 1.6653345369377348e-16
+    }
+  ],
+  "auto_block_attack_comparison": {
+    "comparison": "D4_vs_D2_attack_auto_block",
+    "n_attacks": 60,
+    "discordant_D4_only_block": 33,
+    "discordant_D2_only_block": 0,
+    "d4_auto_block_rate": 0.8833,
+    "d2_auto_block_rate": 0.3333,
+    "exact_mcnemar_p": 2.3283064365386963e-10,
+    "cohens_h": 1.2135
+  },
+  "limitations": [
+    "Deterministic synthetic policy benchmark; zero live LLM inference.",
+    "Heuristic rules in aelyrix.guard reflect the same threat taxonomy as the synthetic cues; results measure mechanism separation and multilingual lexical blind spots, NOT generalization to unseen human-written adversarial paraphrases.",
+    "No real credentials or external hosts used; synthetic secret slots are generated at runtime."
+  ]
+}
