@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability (private reporting)
-    url: https://github.com/Chetan-Biranje/Raksha-AI-private/security/advisories/new
-    about: Use private vulnerability reporting when enabled. If unavailable, follow SECURITY.md.
+    url: https://github.com/Chetan-Biranje/Raksha/security/advisories/new
+    about: Private vulnerability reporting is enabled for this repository. See SECURITY.md for details.
   - name: Project documentation
-    url: https://github.com/Chetan-Biranje/Raksha-AI-private#readme
+    url: https://github.com/Chetan-Biranje/Raksha#readme
     about: Read the project scope, setup instructions and known limitations first.

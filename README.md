@@ -1,5 +1,10 @@
 # Raksha AI / Aelyrix
 
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/Chetan-Biranje/Raksha/actions/workflows/ci.yml/badge.svg)](https://github.com/Chetan-Biranje/Raksha/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
+[![Release v0.3.0](https://img.shields.io/badge/Release-v0.3.0-green.svg)](https://github.com/Chetan-Biranje/Raksha/releases/tag/v0.3.0)
+
 Raksha AI is an **independent AI security & local runtime research project** focused on reproducible, offline, low-resource experiments—not competing to build a frontier general-purpose chatbot. It combines:
 
 - **Security & authorization research (`research/prompt-injection-authorization/`):** Context-aware authorization, output validation, confirmation-fatigue trade-offs, and multilingual (English, Marathi, Hindi, Hinglish) prompt-injection benchmarking.
@@ -72,6 +77,10 @@ The suite exercises multilingual byte round trips, deterministic generation, che
 - [Recovery status](docs/RECOVERY_STATUS.md)
 - [Technical roadmap](docs/TECHNICAL_ROADMAP.md)
 - [Security policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Citation](CITATION.cff)
+- [Notice](NOTICE)
 
 ## Contributor notes
 

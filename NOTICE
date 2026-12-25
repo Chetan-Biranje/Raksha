@@ -1,0 +1,13 @@
+Raksha AI / Aelyrix
+Copyright 2026 Chetan Biranje
+
+This product includes software and reproducible research artifacts licensed under
+the Apache License, Version 2.0 (see LICENSE).
+
+Research provenance and AI-assistance note:
+- Historical Phase 8 artifacts in research/prompt-injection-authorization/ are
+  preserved byte-for-byte under REPRODUCIBILITY_MANIFEST.json (65/65 verified).
+- AI coding/research tools assisted in drafting scripts, running authorized
+  local checks, verifying public citation metadata, and formatting LaTeX.
+  Human maintainers review and take responsibility for published content.
+  No AI tool is listed as an author.

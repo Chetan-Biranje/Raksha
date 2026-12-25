@@ -1,7 +1,24 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
 .venv/
 dist/
 build/
 *.egg-info/
+
+# Local LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local C binary & OS clutter
+aelyrix_scalar
+.DS_Store
+Thumbs.db
