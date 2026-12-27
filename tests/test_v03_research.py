@@ -99,8 +99,8 @@ class TestV03ResearchSuite(unittest.TestCase):
 
     def test_v03_manifest_and_zenodo_metadata(self):
         zenodo = json.loads((REPO_ROOT / ".zenodo.json").read_text(encoding="utf-8"))
-        self.assertEqual(zenodo["license"], "apache-2.0")
-        self.assertEqual(zenodo["version"], "0.3.0")
+        self.assertEqual(zenodo["license"], "agpl-3.0-only")
+        self.assertEqual(zenodo["version"], "0.4.0-dev")
 
         manifest = json.loads((REPO_ROOT / "research/V03_ARCHIVE_MANIFEST.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["file_count"], len(manifest["artifacts"]))

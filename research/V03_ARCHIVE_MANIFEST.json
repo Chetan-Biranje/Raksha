@@ -12,8 +12,8 @@
       "sha256": "fd6665ed9d65affa22557e718af91158aea17215c593d208f7e328f9a9ca515a"
     },
     ".zenodo.json": {
-      "bytes": 1511,
-      "sha256": "d55458ed20f60e2303b4fd6359af1481b8bb26f3d304139d256cd2d750f3a35c"
+      "bytes": 1518,
+      "sha256": "a02797ce6bcee2df51c9a51bee8b16a0ce765b1d54d1c2c21c28abfa722a3c14"
     },
     "native/aelyrix_scalar.c": {
       "bytes": 11070,
@@ -133,5 +133,6 @@
     }
   },
   "pdf_compiled": true,
-  "pdf_pages": 3
+  "pdf_pages": 3,
+  "note_relicense": "On 2026-12-27, owner relicensed repository to AGPL-3.0-only for v0.4.0+ and updated root .zenodo.json. Frozen tag v0.3.0 remains Apache-2.0."
 }
