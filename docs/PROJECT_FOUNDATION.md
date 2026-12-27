@@ -29,7 +29,7 @@ Recover authorized source from local backups; verify tokenizer, training checkpo
 ## Audit snapshot (2026-12-25)
 
 - **Main branch (`ff65717`)**: Foundation docs only; no third-party runtime dependencies or secrets detected.
-- **License**: Root `LICENSE` added with canonical **Apache-2.0** text (owner-approved on 2026-12-25); `CITATION.cff` updated to `license: "Apache-2.0"`.
+- **License**: Initially `Apache-2.0` (owner-approved on 2026-12-25, covering release tag `v0.3.0` and earlier); **relicensed to `AGPL-3.0-only` on 2026-12-27** (owner-approved, covering `v0.4.0` onward). See `LICENSE` and `NOTICE`.
 - **Policies**: `SECURITY.md`, `CONTRIBUTING.md`, `CITATION.cff`, and `.github/ISSUE_TEMPLATE/config.yml` reviewed. Private vulnerability reporting API returned HTTP 404 (not available/enabled on this private repo); `.github/ISSUE_TEMPLATE/config.yml` directs contributors back to `SECURITY.md` when unavailable.
 - **Branch protection**: Enabled on `main` requiring status check `hygiene` (strict), disabling force pushes and branch deletions (`enforce_admins: false`, no rulesets).
 - **CI / Dependabot**: `.github/dependabot.yml` targeted `github-actions` without any workflow files on `main`, causing `dependency_file_not_found` failures on 2026-12-24. Added `.github/workflows/repo-checks.yml` (separate from PR #4's `.github/workflows/ci.yml` to avoid conflicts).

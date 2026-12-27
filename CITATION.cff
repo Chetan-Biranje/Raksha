@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "If you use or discuss this experimental software, cite the repository and exact commit inspected. Do not interpret this citation metadata as evidence of a validated model or production release."
 title: "Raksha AI / Aelyrix"
 type: software
-version: "0.3.0"
-date-released: "2026-12-25"
+version: "0.4.0-dev"
+date-released: "2026-12-27"
 authors:
   - family-names: "Biranje"
     given-names: "Chetan"
-license: "Apache-2.0"
+license: "AGPL-3.0-only"
 repository-code: "https://github.com/Chetan-Biranje/Raksha"

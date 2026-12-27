@@ -1,6 +1,6 @@
 # Raksha AI / Aelyrix
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![CI](https://github.com/Chetan-Biranje/Raksha/actions/workflows/ci.yml/badge.svg)](https://github.com/Chetan-Biranje/Raksha/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
 [![Release v0.3.0](https://img.shields.io/badge/Release-v0.3.0-green.svg)](https://github.com/Chetan-Biranje/Raksha/releases/tag/v0.3.0)
@@ -89,7 +89,7 @@ For a first reproducible run, record the runtime version, hardware requirements 
 
 ## Support & Funding
 
-Raksha AI / Aelyrix is free, open-source research licensed under [Apache-2.0](LICENSE). All code, benchmarks, and manuscripts remain publicly accessible with no paywalls.
+Raksha AI / Aelyrix is free, open-source research licensed under [AGPL-3.0](LICENSE) (from `v0.4.0` / 2026-12-27 onward; historical `v0.3.0` was Apache-2.0 — see [NOTICE](NOTICE)). All code, benchmarks, and manuscripts remain publicly accessible with no paywalls.
 
 If this research or tooling is useful to you, you can support ongoing independent work (compute, datasets, and open-source maintenance):
 

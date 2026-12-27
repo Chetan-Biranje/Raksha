@@ -1,13 +1,13 @@
 Raksha AI / Aelyrix
 Copyright 2026 Chetan Biranje
 
-This product includes software and reproducible research artifacts licensed under
-the Apache License, Version 2.0 (see LICENSE).
+Current license (from 2026-12-27 / v0.4.0 onward):
+- Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only).
+  See LICENSE for the full canonical text.
 
-Research provenance and AI-assistance note:
-- Historical Phase 8 artifacts in research/prompt-injection-authorization/ are
-  preserved byte-for-byte under REPRODUCIBILITY_MANIFEST.json (65/65 verified).
-- AI coding/research tools assisted in drafting scripts, running authorized
-  local checks, verifying public citation metadata, and formatting LaTeX.
-  Human maintainers review and take responsibility for published content.
-  No AI tool is listed as an author.
+Historical release license notice:
+- Release tag v0.3.0 and earlier commits (including the archived v0.3.0 PDF
+  and Overleaf package) were distributed under the Apache License, Version 2.0.
+  Those previously distributed copies remain available under Apache-2.0.
+- The frozen Phase 8 research artifacts in research/prompt-injection-authorization/
+  are preserved byte-for-byte under REPRODUCIBILITY_MANIFEST.json (65/65 verified).
