@@ -1,0 +1,167 @@
+{
+  "experiment_id": "EXP-ENG-002",
+  "config": {
+    "d_model": 32,
+    "n_heads": 2,
+    "n_layers": 1,
+    "block_size": 32
+  },
+  "n_params": 20704,
+  "fp64_bytes": 165632,
+  "fp32_bytes": 82816,
+  "mode_bytes": {
+    "FP64": 165632,
+    "FP32": 82816,
+    "Q8_0": 21998,
+    "Q4_0": 11646
+  },
+  "rows": [
+    {
+      "mode": "FP64",
+      "prompt": "en",
+      "seq_len": 62,
+      "weight_bytes": 165632,
+      "compression_vs_fp32": 0.5,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "cosine_sim": 1.0,
+      "kl_div": 0.0,
+      "top1_match": true
+    },
+    {
+      "mode": "FP64",
+      "prompt": "mr_deva",
+      "seq_len": 119,
+      "weight_bytes": 165632,
+      "compression_vs_fp32": 0.5,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "cosine_sim": 1.0,
+      "kl_div": 0.0,
+      "top1_match": true
+    },
+    {
+      "mode": "FP64",
+      "prompt": "hi_deva",
+      "seq_len": 146,
+      "weight_bytes": 165632,
+      "compression_vs_fp32": 0.5,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "cosine_sim": 1.0,
+      "kl_div": 0.0,
+      "top1_match": true
+    },
+    {
+      "mode": "FP32",
+      "prompt": "en",
+      "seq_len": 62,
+      "weight_bytes": 82816,
+      "compression_vs_fp32": 1.0,
+      "max_abs_diff": 1.7e-07,
+      "mean_abs_diff": 5e-08,
+      "cosine_sim": 1.0,
+      "kl_div": 0.0,
+      "top1_match": true
+    },
+    {
+      "mode": "FP32",
+      "prompt": "mr_deva",
+      "seq_len": 119,
+      "weight_bytes": 82816,
+      "compression_vs_fp32": 1.0,
+      "max_abs_diff": 1.5e-07,
+      "mean_abs_diff": 4e-08,
+      "cosine_sim": 1.0,
+      "kl_div": 0.0,
+      "top1_match": true
+    },
+    {
+      "mode": "FP32",
+      "prompt": "hi_deva",
+      "seq_len": 146,
+      "weight_bytes": 82816,
+      "compression_vs_fp32": 1.0,
+      "max_abs_diff": 2.1e-07,
+      "mean_abs_diff": 5e-08,
+      "cosine_sim": 1.0,
+      "kl_div": 0.0,
+      "top1_match": true
+    },
+    {
+      "mode": "Q8_0",
+      "prompt": "en",
+      "seq_len": 62,
+      "weight_bytes": 21998,
+      "compression_vs_fp32": 3.76,
+      "max_abs_diff": 0.03287815,
+      "mean_abs_diff": 0.00904356,
+      "cosine_sim": 0.99993,
+      "kl_div": 6.27e-05,
+      "top1_match": true
+    },
+    {
+      "mode": "Q8_0",
+      "prompt": "mr_deva",
+      "seq_len": 119,
+      "weight_bytes": 21998,
+      "compression_vs_fp32": 3.76,
+      "max_abs_diff": 0.03075144,
+      "mean_abs_diff": 0.00843419,
+      "cosine_sim": 0.999939,
+      "kl_div": 5.97e-05,
+      "top1_match": true
+    },
+    {
+      "mode": "Q8_0",
+      "prompt": "hi_deva",
+      "seq_len": 146,
+      "weight_bytes": 21998,
+      "compression_vs_fp32": 3.76,
+      "max_abs_diff": 0.03154344,
+      "mean_abs_diff": 0.00909855,
+      "cosine_sim": 0.999918,
+      "kl_div": 7.073e-05,
+      "top1_match": true
+    },
+    {
+      "mode": "Q4_0",
+      "prompt": "en",
+      "seq_len": 62,
+      "weight_bytes": 11646,
+      "compression_vs_fp32": 7.11,
+      "max_abs_diff": 1.00904044,
+      "mean_abs_diff": 0.16912022,
+      "cosine_sim": 0.974317,
+      "kl_div": 0.02104481,
+      "top1_match": false
+    },
+    {
+      "mode": "Q4_0",
+      "prompt": "mr_deva",
+      "seq_len": 119,
+      "weight_bytes": 11646,
+      "compression_vs_fp32": 7.11,
+      "max_abs_diff": 0.56090871,
+      "mean_abs_diff": 0.12768682,
+      "cosine_sim": 0.985604,
+      "kl_div": 0.01298393,
+      "top1_match": true
+    },
+    {
+      "mode": "Q4_0",
+      "prompt": "hi_deva",
+      "seq_len": 146,
+      "weight_bytes": 11646,
+      "compression_vs_fp32": 7.11,
+      "max_abs_diff": 0.57849819,
+      "mean_abs_diff": 0.17831578,
+      "cosine_sim": 0.968796,
+      "kl_div": 0.0258081,
+      "top1_match": false
+    }
+  ],
+  "limitations": [
+    "Simulated symmetric block quantization (block_size=32) on seeded TinyScalarLM; measures numerical drift and storage ratio, NOT trained-LLM perplexity degradation."
+  ]
+}

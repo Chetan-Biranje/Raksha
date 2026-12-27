@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Check foundation docs, links, JSON syntax, and secret hygiene
@@ -69,9 +69,9 @@ jobs:
               ("OpenAI-style key", re.compile(r"sk-" + r"[A-Za-z0-9]{20,}")),
           ]
           for path in sorted(root.rglob("*")):
-              if ".git" in path.parts or not path.is_file():
+              if ".git" in path.parts or "__pycache__" in path.parts or not path.is_file():
                   continue
-              if path.stat().st_size > 2_000_000:
+              if path.suffix in (".pyc", ".zip", ".pdf") or path.stat().st_size > 2_000_000:
                   continue
               txt = path.read_text(encoding="utf-8", errors="ignore")
               for label, pattern in secret_patterns:

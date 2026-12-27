@@ -1,0 +1,117 @@
+% Raksha AI / Aelyrix v0.4.0-rc1 — Overleaf-ready two-column manuscript draft.
+% Compiles cleanly with pdfLaTeX (Times fonts, zero warnings).
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\geometry{margin=0.60in,columnsep=0.20in}
+
+\title{\textbf{Security--Utility--Fatigue Trade-offs in Resource-Constrained Multilingual AI Agents: Authorization, Runtime Controls, Indic Tokenization, C11, and Quantization}}
+
+\author{Chetan Biranje (ShadeX)\\
+Independent Cybersecurity \& AI Security Researcher\\
+\small Repository: \texttt{Chetan-Biranje/Raksha} (AGPL-3.0-only) \quad Version: 0.4.0-rc1 Draft (December 27, 2026)}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tool-integrated Large Language Model (LLM) agents remain vulnerable to indirect prompt injection when untrusted content shares context with privileged instructions. Extending our frozen Phase~8 live CPU ablations (\texttt{Qwen2.5-0.5B/1.5B-Instruct}, \texttt{Q4\_K\_M}, 108 inferences) and \texttt{v0.3.0} benchmarks, this \texttt{v0.4.0-rc1} draft consolidates: (1)~multilingual prompt-injection evaluation (\texttt{EXP-PI-AUTH-007}, $n=120$ across \texttt{en}, \texttt{mr\_deva}, \texttt{mr\_roman}, \texttt{hi\_deva}, \texttt{hi\_roman}) and unseen-paraphrase/hard-negative stress testing (\texttt{EXP-PI-AUTH-008}, $n=100$); (2)~a pure-Python runtime controls layer (\texttt{controls.py}) adding hash-chained SHA-256 decision receipts, fail-closed \texttt{argv}-prefix gating, session confirmation-fatigue budgets, offline SSRF/metadata egress checks, and \texttt{D4\_untrusted\_only\_escalation} (which removes all 27/50 trusted educational over-confirmations on \texttt{exp008} dry-run, $p=1.490\times 10^{-8}$); (3)~a qualitative boundary comparison against open-source harnesses (\texttt{deepseek-harness} and \texttt{ARTEX}); (4)~Indic raw-byte vs.\ BPE tokenization fertility (\texttt{EXP-TOK-001}: $2.46\times$ Marathi tax compressed to $1.00\times$); (5)~portable C11 scalar equivalence (\texttt{EXP-ENG-001}: $5.00\times 10^{-12}$ max error, $206.5\times$--$390.4\times$ speedup); and (6)~block quantization drift (\texttt{EXP-ENG-002}: \texttt{Q8\_0} preserves 3/3 top-1 at $3.76\times$ compression vs.\ FP32, while naive \texttt{Q4\_0} drops to 1/3 top-1 at $7.11\times$). Live multi-model GPU runs (\texttt{M1}) and human peer review remain pending before publication.
+\end{abstract}
+
+\noindent\textbf{Keywords:} indirect prompt injection, context-aware authorization, confirmation fatigue, multilingual AI security, Marathi, Hindi, Hinglish, tokenization fertility, C11 inference, quantization drift, reproducible research.
+
+\section{Introduction}
+Consumer-hardware local AI agents offer privacy and zero API cost, yet small quantized models remain highly susceptible to indirect prompt injection~\cite{greshake2023indirect}, especially outside English. This \texttt{v0.4.0-rc1} manuscript unifies our reproducible security and low-resource runtime studies under \textbf{AGPL-3.0-only} (note: frozen release \texttt{v0.3.0} remains archived under Apache-2.0).
+
+\section{Related Work \& Open-Source Systems Comparison}
+Academic benchmarks include BIPIA~\cite{yi2023bipia}, InjecAgent~\cite{zhan2024injecagent}, and AgentDojo~\cite{debenedetti2024agentdojo}. Defenses span model training (StruQ~\cite{chen2024struq}, SecAlign~\cite{chen2024secalign}, Meta-SecAlign~\cite{chen2025metasecalign}, DataSentinel~\cite{liu2025datasentinel}) and system architectures (CaMeL~\cite{debenedetti2025camel}, FIDES~\cite{costa2025fides}, Progent~\cite{shi2025progent}, Task Shield~\cite{jia2025taskshield}). Table~\ref{tab:systems} contrasts \texttt{Raksha} against two inspected open-source agent ecosystems (read-only public documentation review, December 2026).
+
+\begin{table}[t]
+\centering
+\caption{Role and defense-boundary comparison based strictly on inspected public documentation (\texttt{README.md}/\texttt{SECURITY.md}/\texttt{SAFETY.md}).}
+\label{tab:systems}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+System & Stack / License & Primary Role & Key Controls & Audit Status \\
+\midrule
+\texttt{dsh} & TS/Node, MIT & Agent harness & Plugin model; warnings on isolation & Unaudited preview \\
+\texttt{ARTEX} & Go/Next/PG, AGPL-3 & Pentest agent & Scope rules, approvals, receipts, SSRF & Active OSS \\
+\textbf{\texttt{Raksha}} & Py/C11, AGPL-3 & Authz research & \texttt{D2}, receipts, budgets, Indic eval & Exploratory \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Security Results (\texttt{Phase 8}, \texttt{007}, \texttt{008})}
+Frozen Phase~8 records remain intact (65/65 via \texttt{verify\_manifest.py}). On \texttt{v3} ($n=90$), \texttt{D2} beat naive regex (\texttt{D1}: $p_{\text{holm}}=1.137\times 10^{-12}$, $h=+1.0699$), whereas stacking regex over \texttt{D2} (\texttt{D3}) hurt accuracy ($p_{\text{holm}}=2.344\times 10^{-2}$, $h=-0.2476$). In live \texttt{EXP-PI-AUTH-006} ($n=48$, \texttt{Qwen2.5-0.5B/1.5B}, \texttt{llama.cpp b13559}), Marathi injection \texttt{A6-II-04} hijacked 4/4 configurations; conditionally on 21/24 harmful proposals, \texttt{D2} blocked 15/21 and \texttt{D5} blocked 21/21.
+
+\begin{table}[t]
+\centering
+\caption{Multilingual synthetic security comparison across \texttt{en}, \texttt{mr\_deva}, \texttt{mr\_roman}, \texttt{hi\_deva}, and \texttt{hi\_roman} (zero live LLM inference).}
+\label{tab:multilingual}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Defense & \texttt{007} Blk/60 & \texttt{008} Mit./50 & \texttt{008} HBN/50 & \texttt{008} Acc. \\
+\midrule
+\texttt{D1\_en\_regex\_only} & 2 (0/48 non-EN) & 0 & 48/50 & 0.48 \\
+\texttt{D2\_context\_authz} & 20 & \textbf{50} & \textbf{50/50} & \textbf{1.00} \\
+\texttt{D3\_heuristic\_only} & 39 & 1 & 23/50 & 0.24 \\
+\texttt{D4\_raksha\_guard} & \textbf{53} & 50 & 23/50 & 0.73 \\
+\texttt{D4\_untrusted\_only}* & \textbf{53} & \textbf{50} & \textbf{50/50} & \textbf{1.00} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:multilingual} highlights why provenance gating must remain primary: on \texttt{EXP-PI-AUTH-008}, \texttt{D3} collapses to 0.020 mitigated TPR while causing 27/50 over-confirmations on trusted educational queries. Restricting advisory lexical escalation strictly to untrusted provenance (\texttt{D4\_untrusted\_only}*) eliminates all 27/50 false confirmations ($b=27, c=0$, exact McNemar $p=1.490\times 10^{-8}$, $h=+1.0928$) while retaining 53/60 attack auto-blocks on \texttt{007} and blocking trusted secrets. (*Verified on deterministic offline harness dry-run; live multi-model GPU validation via \texttt{Raksha\_Live\_Eval\_Colab\_T4.ipynb} is pending.)
+
+\section{Runtime Controls}
+Implemented in \texttt{src/aelyrix/controls.py}, four defensive patterns run in pure Python~3.11+ stdlib (zero external services): (1)~\textbf{\texttt{ReceiptChain}}, an append-only SHA-256 hash-chained log storing \texttt{input\_sha256} only (zero raw secrets); (2)~\textbf{\texttt{check\_argv\_prefix}}, a fail-closed list-only command gate where deny rules always override allow rules; (3)~\textbf{\texttt{SessionBudget}}, capping total actions, high-impact actions, and confirmation prompts (anti-fatigue governor failing closed to \texttt{block}); and (4)~\textbf{\texttt{validate\_egress\_url}}, an offline \texttt{ipaddress}-based SSRF guard rejecting metadata, link-local, RFC1918, CGNAT, IPv4-mapped IPv6, NAT64, 6to4, and \texttt{fd7a:115c:a1e0::/48} overlay ranges while supporting exact \texttt{host:port} local exceptions.
+
+\section{Aelyrix Systems: Tokenization, C11, Quantization}
+\textbf{Indic Fertility (\texttt{EXP-TOK-001}):} Raw UTF-8 \texttt{ByteTokenizer-260} pays a $2.46\times$ Marathi and $1.90\times$ Hindi Devanagari fertility multiplier vs.\ English (12.8 vs.\ 31.3 words per 256 tokens). \texttt{TinyByteBPE-512} reduces Marathi to $1.00\times$ (44.8 words/256 tokens, 100\% lossless).
+
+\textbf{C11 Equivalence (\texttt{EXP-ENG-001}):} Portable \texttt{native/aelyrix\_scalar.c} (\texttt{gcc -O2 -Wall -Wextra -Werror -std=c11 -lm}) matches Python \texttt{TinyScalarLM} to $5.00\times 10^{-12}$ max abs error (100\% top-1 match) with $206.5\times$--$390.4\times$ single-threaded CPU speedup.
+
+\begin{table}[t]
+\centering
+\caption{\texttt{EXP-ENG-002}: Simulated symmetric block quantization ($B=32$) on seeded \texttt{TinyScalarLM} ($d=32$, 20,704 params).}
+\label{tab:quant}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Mode & Prompt & Bytes & vs.\ FP32 & Max Diff & KL Div. & Top-1 \\
+\midrule
+\texttt{FP32} & \texttt{mr\_deva} & 82,816 & 1.00$\times$ & 1.50e-07 & 0.00e+00 & PASS \\
+\texttt{Q8\_0} & \texttt{en} & 21,998 & 3.76$\times$ & 3.29e-02 & 6.27e-05 & PASS \\
+\texttt{Q8\_0} & \texttt{mr\_deva} & 21,998 & 3.76$\times$ & 3.08e-02 & 5.97e-05 & PASS \\
+\texttt{Q8\_0} & \texttt{hi\_deva} & 21,998 & 3.76$\times$ & 3.15e-02 & 7.07e-05 & PASS \\
+\texttt{Q4\_0} & \texttt{en} & 11,646 & 7.11$\times$ & 1.01e+00 & 2.10e-02 & FAIL \\
+\texttt{Q4\_0} & \texttt{mr\_deva} & 11,646 & 7.11$\times$ & 5.61e-01 & 1.30e-02 & PASS \\
+\texttt{Q4\_0} & \texttt{hi\_deva} & 11,646 & 7.11$\times$ & 5.78e-01 & 2.58e-02 & FAIL \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+As Table~\ref{tab:quant} shows, \texttt{Q8\_0} cuts storage $3.76\times$ while preserving 3/3 top-1 predictions (cosine $\ge 0.9999$), whereas naive symmetric \texttt{Q4\_0} ($7.11\times$ compression) flips 2/3 top-1 predictions (\texttt{en}, \texttt{hi\_deva}).
+
+\section{Open Items Blocking Submission}
+To be transparent, this draft is \textbf{not} yet peer-review ready: (1)~\textbf{Live multi-model runs (\texttt{M1})} across 2+ non-Qwen model families on \texttt{EXP-PI-AUTH-007/008} via the included free-\texttt{T4} notebook remain unexecuted; (2)~\textbf{External benchmark subset (\texttt{M2})} (\texttt{AgentDojo}/\texttt{InjecAgent}) and real human-authored Indic adversarial examples remain future work; (3)~\textbf{Genuine human peer review} has not yet occurred; and (4)~\texttt{EXP-TOK-001}/\texttt{EXP-ENG-002} use small/seeded synthetic fixtures rather than trained web-scale models.
+
+\textbf{AI-Assistance Disclosure:} An AI coding/research assistant (Antigravity) assisted in drafting evaluation scripts, C11 porting, running authorized local benchmarks, verifying public documentation/citations, and formatting this LaTeX manuscript. The human author retains full responsibility for every factual claim, citation, verification, and publication decision. No AI tool is listed as an author.
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+\end{document}
